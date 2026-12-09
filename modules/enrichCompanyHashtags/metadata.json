@@ -3,7 +3,7 @@
 		"oauth-2"
 	],
 	"crud": "read",
-	"description": "Retrieve the hashtags (technologies, keywords and categories) for a company. Uses one credit per enriched company.",
+	"description": "Requires a paid ZoomInfo subscription. Enriches company hashtag information by its Company ID.",
 	"label": "Enrich Hashtags",
 	"typeId": 9
 }

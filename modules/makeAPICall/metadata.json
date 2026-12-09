@@ -2,7 +2,7 @@
 	"attachedAccounts": [
 		"oauth-2"
 	],
-	"description": "Call any ZoomInfo GTM API endpoint directly, for endpoints this app does not wrap yet. Authentication and error handling are done for you.",
+	"description": "Performs an arbitrary authorized API call.",
 	"label": "Make an API Call",
 	"typeId": 12
 }

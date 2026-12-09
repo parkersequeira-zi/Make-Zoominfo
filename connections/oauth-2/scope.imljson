@@ -1,21 +1,16 @@
-// Scopes requested at sign-in — only what the modules in this app use. ZoomInfo grants the
-// intersection with what the Standard App has enabled.
-//
-// ⚠️ Widening this list forces every existing user to reconnect before the new scope takes effect,
-// so add a scope in the same release as the module that needs it (not before).
-//
-//   api:data:company         Search/Enrich Company, Hashtags, Hierarchy, company ID Finder, Lookup Data
-//   api:data:contact         Search/Enrich Contact, person ID Finder
-//   api:data:scoops          Search/Enrich Scoops
-//   api:account-summary:read baseline scope kept from the original connection
-//   api:recommendations:read Find Similar Companies, Get Contact Lookalikes
-//
-// Removed (no module uses them any more): api:data:intent, api:data:news, api:insights:read,
-// api:gtm-config:read/manage, api:audience:read/manage.
 [
   "api:data:company",
-  "api:data:contact",
-  "api:data:scoops",
   "api:account-summary:read",
-  "api:recommendations:read"
+
+  // Add alongside the module that needs them:
+  "api:data:contact",          // enrichContact / searchContacts
+  "api:data:intent",           // intent signals
+  "api:data:news",             // company news
+  "api:data:scoops",           // scoops
+  "api:insights:read",
+  "api:recommendations:read",
+  "api:gtm-config:read",
+  "api:gtm-config:manage",     // write scope — only if a module actually mutates config
+  "api:audience:read",
+  "api:audience:manage"        // write scope — only if a module actually mutates audiences
 ]

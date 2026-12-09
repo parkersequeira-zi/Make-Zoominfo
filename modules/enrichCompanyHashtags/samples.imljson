@@ -1,16 +1,1 @@
-// Modules → enrichCompanyHashtags → Samples
-// INVENTED placeholder data generated from interface.imljson by scripts/gen-samples.mjs — not a real ZoomInfo
-// response. Shown in the mapping panel before the module has run. Replace with a scrubbed real one.
-{
-  "hashtagId": "123456789",
-  "label": "Example label",
-  "displayLabel": "Example label",
-  "searchString": "Example searchString",
-  "description": "Example description.",
-  "group": "Example group",
-  "parentCategory": "Example parentCategory",
-  "priority": 100,
-  "displayScore": "Example displayScore",
-  "hidden": false,
-  "categorizedFlag": true
-}
+{}

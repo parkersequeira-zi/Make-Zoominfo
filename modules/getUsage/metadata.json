@@ -3,7 +3,7 @@
 		"oauth-2"
 	],
 	"crud": "read",
-	"description": "Return the connected user's API usage and limits, so a scenario can check them before it runs.",
-	"label": "Get API Usage",
+	"description": "Retrieves current usage status.",
+	"label": "Get Usage",
 	"typeId": 4
 }

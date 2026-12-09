@@ -3,7 +3,7 @@
 		"oauth-2"
 	],
 	"crud": "read",
-	"description": "Enrich a person against ZoomInfo contact data. Uses one credit per matched record, unless it is already under management.",
+	"description": "Enriches contact information by its unique identifier.",
 	"label": "Enrich Contact",
 	"typeId": 9
 }

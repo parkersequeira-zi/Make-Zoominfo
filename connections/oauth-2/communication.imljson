@@ -1,21 +1,3 @@
-// ZoomInfo sign-in — Authorization Code flow with PKCE. This is the app's ONLY connection.
-//
-// End users just click "Save" on the connection dialog, sign in with their own ZoomInfo account in
-// the browser popup and approve access. They never see or enter a client id or secret.
-//
-// The app itself is ONE registered ZoomInfo "Standard App". Its Client ID and Client Secret live in
-// this Make app's Common data (app editor → Common data), NOT in this repo and NOT in the connection
-// dialog:
-//
-//     { "clientId": "<from the ZoomInfo DevPortal>", "clientSecret": "<from the ZoomInfo DevPortal>" }
-//
-// ZoomInfo's docs require the client_secret at the token endpoint for both the code exchange and
-// refresh (docs.gtm.ai/docs/authorization-code-flow-pkce and /docs/refresh-tokens-flow), so the
-// secret cannot be dropped — only hidden from users. The first GitHub sync produced no common-data
-// file, so this repo never holds the values; set them in the Make editor.
-//
-// The redirect URI Make uses for this app must be listed under the DevPortal app's "Sign-in
-// Redirect URIs"; ZoomInfo rejects any redirect_uri that is not on that list.
 {
   "authorize": {
     "url": "https://api.zoominfo.com/gtm/oauth/v1/authorize",
@@ -24,9 +6,9 @@
     },
     "qs": {
       "response_type": "code",
-      "client_id": "{{common.clientId}}",
+      "client_id": "{{ifempty(parameters.clientId, common.clientId)}}",
       "redirect_uri": "{{oauth.localRedirectUri}}",
-      "scope": "{{join(oauth.scope, ' ')}}",
+      "scope": "{{join(distinct(merge(oauth.scope, ifempty(parameters.scopes, emptyarray))), ' ')}}",
       "code_challenge": "{{replace(replace(replace(sha256(temp.code_verifier, 'base64'), '/\\+/g', '-'), '/\\//g', '_'), '=', '')}}",
       "code_challenge_method": "S256"
     },
@@ -43,7 +25,7 @@
     "method": "POST",
     "type": "urlencoded",
     "headers": {
-      "authorization": "Basic {{base64(common.clientId + ':' + common.clientSecret)}}",
+      "authorization": "Basic {{base64(if(parameters.clientId, parameters.clientId + ':' + parameters.clientSecret, common.clientId + ':' + common.clientSecret))}}",
       "accept": "application/json"
     },
     "body": {
@@ -82,7 +64,7 @@
     "method": "POST",
     "type": "urlencoded",
     "headers": {
-      "authorization": "Basic {{base64(common.clientId + ':' + common.clientSecret)}}",
+      "authorization": "Basic {{base64(if(parameters.clientId, parameters.clientId + ':' + parameters.clientSecret, common.clientId + ':' + common.clientSecret))}}",
       "accept": "application/json"
     },
     "body": {

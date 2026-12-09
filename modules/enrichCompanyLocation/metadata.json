@@ -1,0 +1,10 @@
+{
+	"attachedAccounts": [
+		"oauth-3",
+		"oauth-4"
+	],
+	"crud": "read",
+	"description": "Enriches company location information by its Company ID.",
+	"label": "Enrich Location",
+	"typeId": 9
+}

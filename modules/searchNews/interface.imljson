@@ -1,0 +1,55 @@
+[
+    {
+        "name": "domain",
+        "type": "text",
+        "label": "Domain"
+    },
+    {
+        "name": "title",
+        "type": "text",
+        "label": "Title"
+    },
+    {
+        "name": "url",
+        "type": "text",
+        "label": "URL"
+    },
+    {
+        "name": "imageUrl",
+        "type": "text",
+        "label": "Image URL"
+    },
+    {
+        "name": "pageDate",
+        "type": "date",
+        "label": "Page Date"
+    },
+    {
+        "name": "categories",
+        "type": "array",
+        "spec": {
+            "type": "text"
+        },
+        "label": "Categories"
+    },
+    {
+        "name": "company",
+        "type": "array",
+        "spec": {
+            "type": "collection",
+            "spec": [
+                {
+                    "name": "id",
+                    "type": "number",
+                    "label": "ID"
+                },
+                {
+                    "name": "name",
+                    "type": "text",
+                    "label": "Name"
+                }
+            ]
+        },
+        "label": "Company"
+    }
+]

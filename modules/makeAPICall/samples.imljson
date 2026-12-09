@@ -1,8 +1,1 @@
-// Modules → makeAPICall → Samples
-// INVENTED placeholder data generated from interface.imljson by scripts/gen-samples.mjs — not a real ZoomInfo
-// response. Shown in the mapping panel before the module has run. Replace with a scrubbed real one.
-{
-  "body": {},
-  "headers": {},
-  "statusCode": 200
-}
+{}

@@ -1,0 +1,33 @@
+{
+    "url": "/search/news",
+    "method": "POST",
+    "body": {
+        "rpp": "{{min(100, parameters.limit)}}", //max. results per page
+        ///////////////////////////////////////////////////////////////////
+        "categories": "{{parameters.categories}}",
+        "url": "{{parameters.url}}",
+        "pageDateMin": "{{formatDate(parameters.pageDateMin; 'YYYY-MM-DD')}}",
+        "pageDateMax": "{{formatDate(parameters.pageDateMax; 'YYYY-MM-DD')}}"
+    },
+    "response": {
+        "temp": {
+            "totalResults": "{{ifempty(temp.totalResults; 0 ) + body.totalResults}}"
+        },
+        "iterate": "{{body.data}}",
+        "output": "{{formatOutput(item)}}",
+        "limit": "{{parameters.limit}}"
+    },
+    "pagination": {
+        "body": {
+            "page": "{{pagination.page}}",
+            ///////////////////////////////////////////////////////////////////
+            "rpp": "{{min(100, parameters.limit)}}", //max. results per page
+            ///////////////////////////////////////////////////////////////////
+            "categories": "{{parameters.categories}}",
+            "url": "{{parameters.url}}",
+            "pageDateMin": "{{formatDate(parameters.pageDateMin; 'YYYY-MM-DD')}}",
+            "pageDateMax": "{{formatDate(parameters.pageDateMax; 'YYYY-MM-DD')}}"
+        },
+        "condition": "{{body.maxResults !== temp.totalResults}}"
+    }
+}

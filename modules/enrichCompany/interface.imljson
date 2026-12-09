@@ -2,7 +2,6 @@
   { "name": "ziCompanyId", "type": "text",    "label": "ZoomInfo Company ID" },
   { "name": "matched",     "type": "boolean", "label": "Matched" },
   { "name": "matchStatus", "type": "text",    "label": "Match Status" },
-  { "name": "limitExceeded", "type": "boolean", "label": "Limit Exceeded", "help": "True when ZoomInfo refused this record because the credit or rate limit was reached." },
   { "name": "input",       "type": "collection", "label": "Echoed Input" },
   {
     "name": "warnings",

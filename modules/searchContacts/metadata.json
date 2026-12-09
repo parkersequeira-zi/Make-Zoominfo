@@ -3,7 +3,7 @@
 		"oauth-2"
 	],
 	"crud": "read",
-	"description": "Find contacts by role, seniority, company and location. Consumes no credits and returns availability hints plus ZoomInfo contact IDs for use with Enrich Contact.",
-	"label": "Search Contacts",
+	"description": "Returns a list of contacts that meet the specified search criteria.",
+	"label": "Search Contact",
 	"typeId": 9
 }

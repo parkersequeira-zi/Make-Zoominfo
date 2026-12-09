@@ -1,0 +1,635 @@
+[
+    {
+        "name": "id",
+        "type": "number",
+        "label": "ID"
+    },
+    {
+        "name": "firstName",
+        "type": "text",
+        "label": "First Name"
+    },
+    {
+        "name": "middleName",
+        "type": "text",
+        "label": "Middle Name"
+    },
+    {
+        "name": "lastName",
+        "type": "text",
+        "label": "Last Name"
+    },
+    {
+        "name": "email",
+        "type": "text",
+        "label": "Email"
+    },
+    {
+        "name": "hasCanadianEmail",
+        "type": "boolean",
+        "label": "Has Canadian Email"
+    },
+    {
+        "name": "phone",
+        "type": "text",
+        "label": "Phone"
+    },
+    {
+        "name": "directPhoneDoNotCall",
+        "type": "boolean",
+        "label": "Direct Phone Do Not Call"
+    },
+    {
+        "name": "street",
+        "type": "text",
+        "label": "Street"
+    },
+    {
+        "name": "city",
+        "type": "text",
+        "label": "City"
+    },
+    {
+        "name": "region",
+        "type": "text",
+        "label": "Region"
+    },
+    {
+        "name": "metroArea",
+        "type": "text",
+        "label": "Metro Area"
+    },
+    {
+        "name": "zipCode",
+        "type": "text",
+        "label": "ZIP Code"
+    },
+    {
+        "name": "state",
+        "type": "text",
+        "label": "State"
+    },
+    {
+        "name": "country",
+        "type": "text",
+        "label": "Country"
+    },
+    {
+        "name": "continent",
+        "type": "text",
+        "label": "Continent"
+    },
+    {
+        "name": "personHasMoved",
+        "type": "text",
+        "label": "Person Has Moved"
+    },
+    {
+        "name": "withinEu",
+        "type": "boolean",
+        "label": "Within EU"
+    },
+    {
+        "name": "withinCalifornia",
+        "type": "boolean",
+        "label": "Within California"
+    },
+    {
+        "name": "withinCanada",
+        "type": "boolean",
+        "label": "Within Canada"
+    },
+    {
+        "name": "validDate",
+        "type": "date",
+        "label": "Valid Date"
+    },
+    {
+        "name": "lastUpdatedDate",
+        "type": "date",
+        "label": "Last Updated Date"
+    },
+    {
+        "name": "noticeProvidedDate",
+        "type": "date",
+        "label": "Notice Provided Date"
+    },
+    {
+        "name": "salutation",
+        "type": "text",
+        "label": "Salutation"
+    },
+    {
+        "name": "suffix",
+        "type": "text",
+        "label": "Suffix"
+    },
+    {
+        "name": "jobTitle",
+        "type": "text",
+        "label": "Job Title"
+    },
+    {
+        "name": "jobFunction",
+        "type": "array",
+        "spec": {
+            "type": "collection",
+            "spec": [
+                {
+                    "name": "name",
+                    "type": "text",
+                    "label": "Name"
+                },
+                {
+                    "name": "department",
+                    "type": "text",
+                    "label": "Department"
+                }
+            ]
+        },
+        "label": "Job Function"
+    },
+    {
+        "name": "education",
+        "type": "array",
+        "spec": {
+            "type": "collection",
+            "spec": [
+                {
+                    "name": "school",
+                    "type": "text",
+                    "label": "School"
+                },
+                {
+                    "name": "educationDegree",
+                    "type": "collection",
+                    "spec": [
+                        {
+                            "name": "degree",
+                            "type": "text",
+                            "label": "Degree"
+                        },
+                        {
+                            "name": "areaOfStudy",
+                            "type": "text",
+                            "label": "Area Of Study"
+                        }
+                    ],
+                    "label": "Education Degree"
+                },
+                {
+                    "name": "graduationDate",
+                    "type": "date",
+                    "label": "Graduation Date"
+                }
+            ]
+        },
+        "label": "Education"
+    },
+    {
+        "name": "hashedEmails",
+        "type": "array",
+        "spec": {
+            "type": "text"
+        },
+        "label": "Hashed Emails"
+    },
+    {
+        "name": "picture",
+        "type": "text",
+        "label": "Picture"
+    },
+    {
+        "name": "mobilePhoneDoNotCall",
+        "type": "boolean",
+        "label": "Mobile Phone Do Not Call"
+    },
+    {
+        "name": "externalUrls",
+        "type": "array",
+        "spec": {
+            "type": "collection",
+            "spec": [
+                {
+                    "name": "type",
+                    "type": "text",
+                    "label": "Type"
+                },
+                {
+                    "name": "url",
+                    "type": "text",
+                    "label": "URL"
+                }
+            ]
+        },
+        "label": "External URLs"
+    },
+    {
+        "name": "contactAccuracyScore",
+        "type": "number",
+        "label": "Contact Accuracy Score"
+    },
+    {
+        "name": "isDefunct",
+        "type": "boolean",
+        "label": "Is Defunct"
+    },
+    {
+        "name": "isCalifornia",
+        "type": "boolean",
+        "label": "Is California"
+    },
+    {
+        "name": "isCanada",
+        "type": "boolean",
+        "label": "Is Canada"
+    },
+    {
+        "name": "employmentHistory",
+        "type": "array",
+        "spec": {
+            "type": "collection",
+            "spec": [
+                {
+                    "name": "jobTitle",
+                    "type": "text",
+                    "label": "Job Title"
+                },
+                {
+                    "name": "managementLevel",
+                    "type": "array",
+                    "spec": {
+                        "type": "text"
+                    },
+                    "label": "Management Level"
+                },
+                {
+                    "name": "fromDate",
+                    "type": "date",
+                    "label": "From Date"
+                },
+                {
+                    "name": "toDate",
+                    "type": "date",
+                    "label": "To Date"
+                },
+                {
+                    "name": "company",
+                    "type": "collection",
+                    "spec": [
+                        {
+                            "name": "companyId",
+                            "type": "number",
+                            "label": "Company ID"
+                        },
+                        {
+                            "name": "companyName",
+                            "type": "text",
+                            "label": "Company Name"
+                        },
+                        {
+                            "name": "companyPhone",
+                            "type": "text",
+                            "label": "Company Phone"
+                        },
+                        {
+                            "name": "companyWebsite",
+                            "type": "text",
+                            "label": "Company Website"
+                        }
+                    ],
+                    "label": "Company"
+                }
+            ]
+        },
+        "label": "Employment History"
+    },
+    {
+        "name": "managementLevel",
+        "type": "array",
+        "spec": {
+            "type": "text"
+        },
+        "label": "Management Level"
+    },
+    {
+        "name": "locationCompanyId",
+        "type": "number",
+        "label": "Location Company ID"
+    },
+    {
+        "name": "positionStartDate",
+        "type": "date",
+        "label": "Position Start Date"
+    },
+    {
+        "name": "company",
+        "type": "collection",
+        "spec": [
+            {
+                "name": "division",
+                "type": "text",
+                "label": "Division"
+            },
+            {
+                "name": "id",
+                "type": "number",
+                "label": "ID"
+            },
+            {
+                "name": "name",
+                "type": "text",
+                "label": "Name"
+            },
+            {
+                "name": "descriptionList",
+                "type": "array",
+                "spec": {
+                    "type": "collection",
+                    "spec": [
+                        {
+                            "name": "description",
+                            "type": "text",
+                            "label": "Description"
+                        }
+                    ]
+                },
+                "label": "Description List"
+            },
+            {
+                "name": "phone",
+                "type": "text",
+                "label": "Phone"
+            },
+            {
+                "name": "fax",
+                "type": "text",
+                "label": "Fax"
+            },
+            {
+                "name": "street",
+                "type": "text",
+                "label": "Street"
+            },
+            {
+                "name": "city",
+                "type": "text",
+                "label": "City"
+            },
+            {
+                "name": "state",
+                "type": "text",
+                "label": "State"
+            },
+            {
+                "name": "zipCode",
+                "type": "text",
+                "label": "ZIP Code"
+            },
+            {
+                "name": "country",
+                "type": "text",
+                "label": "Country"
+            },
+            {
+                "name": "continent",
+                "type": "text",
+                "label": "Continent"
+            },
+            {
+                "name": "logo",
+                "type": "text",
+                "label": "Logo"
+            },
+            {
+                "name": "sicCodes",
+                "type": "array",
+                "spec": {
+                    "type": "collection",
+                    "spec": [
+                        {
+                            "name": "id",
+                            "type": "number",
+                            "label": "ID"
+                        },
+                        {
+                            "name": "name",
+                            "type": "text",
+                            "label": "Name"
+                        }
+                    ]
+                },
+                "label": "Sic Codes"
+            },
+            {
+                "name": "naicsCodes",
+                "type": "array",
+                "spec": {
+                    "type": "collection",
+                    "spec": [
+                        {
+                            "name": "id",
+                            "type": "number",
+                            "label": "ID"
+                        },
+                        {
+                            "name": "name",
+                            "type": "text",
+                            "label": "Name"
+                        }
+                    ]
+                },
+                "label": "Naics Codes"
+            },
+            {
+                "name": "website",
+                "type": "text",
+                "label": "Website"
+            },
+            {
+                "name": "revenue",
+                "type": "text",
+                "label": "Revenue"
+            },
+            {
+                "name": "revenueNumeric",
+                "type": "number",
+                "label": "Revenue Numeric"
+            },
+            {
+                "name": "employeeCount",
+                "type": "number",
+                "label": "Employee Count"
+            },
+            {
+                "name": "type",
+                "type": "text",
+                "label": "Type"
+            },
+            {
+                "name": "ticker",
+                "type": "text",
+                "label": "Ticker"
+            },
+            {
+                "name": "ranking",
+                "type": "array",
+                "label": "Ranking"
+            },
+            {
+                "name": "socialMediaUrls",
+                "type": "array",
+                "spec": {
+                    "type": "collection",
+                    "spec": [
+                        {
+                            "name": "type",
+                            "type": "text",
+                            "label": "Type"
+                        },
+                        {
+                            "name": "url",
+                            "type": "text",
+                            "label": "URL"
+                        },
+                        {
+                            "name": "followerCount",
+                            "type": "number",
+                            "label": "Follower Count"
+                        }
+                    ]
+                },
+                "label": "Social Media Urls"
+            },
+            {
+                "name": "primaryIndustry",
+                "type": "array",
+                "spec": {
+                    "type": "text"
+                },
+                "label": "Primary Industry"
+            },
+            {
+                "name": "primaryIndustryCode",
+                "type": "array",
+                "spec": {
+                    "type": "collection",
+                    "spec": [
+                        {
+                            "name": "id",
+                            "type": "text",
+                            "label": "ID"
+                        },
+                        {
+                            "name": "name",
+                            "type": "text",
+                            "label": "Name"
+                        }
+                    ]
+                },
+                "label": "Primary Industry Code"
+            },
+            {
+                "name": "primarySubIndustryCode",
+                "type": "array",
+                "spec": {
+                    "type": "collection",
+                    "spec": [
+                        {
+                            "name": "id",
+                            "type": "text",
+                            "label": "ID"
+                        },
+                        {
+                            "name": "name",
+                            "type": "text",
+                            "label": "Name"
+                        }
+                    ]
+                },
+                "label": "Primary Sub Industry Code"
+            },
+            {
+                "name": "industries",
+                "type": "array",
+                "spec": {
+                    "type": "text"
+                },
+                "label": "Industries"
+            },
+            {
+                "name": "industryCodes",
+                "type": "array",
+                "spec": {
+                    "type": "collection",
+                    "spec": [
+                        {
+                            "name": "id",
+                            "type": "text",
+                            "label": "ID"
+                        },
+                        {
+                            "name": "name",
+                            "type": "text",
+                            "label": "Name"
+                        }
+                    ]
+                },
+                "label": "Industry Codes"
+            },
+            {
+                "name": "revenueRange",
+                "type": "text",
+                "label": "Revenue Range"
+            },
+            {
+                "name": "employeeRange",
+                "type": "text",
+                "label": "Employee Range"
+            },
+            {
+                "name": "employeeGrowth",
+                "type": "collection",
+                "spec": [
+                    {
+                        "name": "oneYearGrowthRate",
+                        "type": "number",
+                        "label": "One Year Growth Rate"
+                    },
+                    {
+                        "name": "twoYearGrowthRate",
+                        "type": "number",
+                        "label": "Two Year Growth Rate"
+                    },
+                    {
+                        "name": "employeeGrowthDataPoints",
+                        "type": "array",
+                        "spec": {
+                            "type": "collection",
+                            "spec": [
+                                {
+                                    "name": "label",
+                                    "type": "text",
+                                    "label": "Label"
+                                },
+                                {
+                                    "name": "employeeCount",
+                                    "type": "number",
+                                    "label": "Cmployee Count"
+                                }
+                            ]
+                        },
+                        "label": "Employee Growth Data Points"
+                    }
+                ],
+                "label": "Employee Growth"
+            }
+        ],
+        "label": "Company"
+    },
+    {
+        "name": "yearsOfExperience",
+        "type": "text",
+        "label": "Years of Experience"
+    }
+]

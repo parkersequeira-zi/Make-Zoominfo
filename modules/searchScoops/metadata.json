@@ -3,7 +3,7 @@
 		"oauth-2"
 	],
 	"crud": "read",
-	"description": "Find Scoops that match your search criteria. Consumes no credits.",
+	"description": "Returns a list of Scoops which meet the specified search criteria.",
 	"label": "Search Scoops",
 	"typeId": 9
 }

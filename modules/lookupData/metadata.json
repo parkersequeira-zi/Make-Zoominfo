@@ -1,9 +1,0 @@
-{
-	"attachedAccounts": [
-		"oauth-2"
-	],
-	"crud": "read",
-	"description": "Resolve ZoomInfo's controlled values (countries, states, industries, technologies and more) to the IDs that search filters expect.",
-	"label": "Lookup Data",
-	"typeId": 9
-}

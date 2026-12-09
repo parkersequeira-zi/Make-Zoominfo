@@ -1,0 +1,16 @@
+{
+    "url": "/enrich/contact",
+    "method": "POST",
+    "body": {
+        "matchPersonInput": [
+            {
+                "personId": "{{parameters.personId}}"
+            }
+        ],
+        "outputFields": "{{parameters.outputFields}}"
+    },
+    "response": {
+        "iterate": "{{body.data.result}}",
+        "output": "{{formatOutput(item.data[1])}}"
+    }
+}

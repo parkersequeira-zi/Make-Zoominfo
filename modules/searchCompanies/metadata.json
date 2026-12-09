@@ -3,7 +3,7 @@
 		"oauth-2"
 	],
 	"crud": "read",
-	"description": "Find companies by firmographic, location, technology and funding criteria. Consumes no credits and returns ZoomInfo company IDs for use with Enrich Company.",
-	"label": "Search Companies",
+	"description": "Returns a list of companies that meet the specified search criteria.",
+	"label": "Search Company",
 	"typeId": 9
 }

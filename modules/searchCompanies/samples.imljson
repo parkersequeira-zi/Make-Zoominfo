@@ -1,16 +1,1 @@
-// Modules → searchCompanies → Samples
-// INVENTED placeholder data generated from interface.imljson by scripts/gen-samples.mjs — not a real ZoomInfo
-// response. Shown in the mapping panel before the module has run. Replace with a scrubbed real one.
-{
-  "id": "123456789",
-  "name": "Example Corp",
-  "website": "example.com",
-  "city": "Austin",
-  "state": "Texas",
-  "country": "United States",
-  "revenue": "Example revenue",
-  "employeeCount": "Example employeeCount",
-  "logo": "Example logo",
-  "underManagement": true,
-  "purchaseDate": "2026-01-15T00:00:00Z"
-}
+{}

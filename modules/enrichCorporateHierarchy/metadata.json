@@ -3,7 +3,7 @@
 		"oauth-2"
 	],
 	"crud": "read",
-	"description": "Retrieve a company's corporate hierarchy: its parentage and family tree. Uses one credit per matched record, unless it is already under management.",
+	"description": "Enriches company corporate hierarchy information by its unique identifier.",
 	"label": "Enrich Hierarchy",
 	"typeId": 9
 }

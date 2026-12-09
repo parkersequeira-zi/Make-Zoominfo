@@ -1,0 +1,12 @@
+{
+    "url": "/enrich/location",
+    "method": "POST",
+    "body": {
+        "companyId": "{{parameters.companyId}}"
+    },
+    "response": {
+        "iterate": "{{body.data}}",
+        "output": "{{formatOutput(item)}}",
+        "limit": "{{parameters.limit}}"
+    }
+}

@@ -5,12 +5,6 @@
 		"label": "Field Name"
 	},
 	{
-		"name": "fieldType",
-		"type": "text",
-		"label": "Field Type",
-		"help": "Data type of the field, for example String or Long."
-	},
-	{
 		"name": "description",
 		"type": "text",
 		"label": "Description"
