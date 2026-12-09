@@ -6,13 +6,15 @@
   },
   "temp": {
     "{{...}}": "{{parameters}}",
-    "contactAccuracyScoreMin": "{{if(parameters.contactAccuracyScoreMin, toString(parameters.contactAccuracyScoreMin), undefined)}}"
+    "contactAccuracyScoreMin": "{{if(parameters.contactAccuracyScoreMin, toString(parameters.contactAccuracyScoreMin), undefined)}}",
+    "lastUpdatedDateAfter": "{{if(parameters.lastUpdatedDateAfter, formatDate(parameters.lastUpdatedDateAfter; 'YYYY-MM-DD'), undefined)}}",
+    "validDateAfter": "{{if(parameters.validDateAfter, formatDate(parameters.validDateAfter; 'YYYY-MM-DD'), undefined)}}"
   },
   "body": {
     "data": {
       "type": "ContactEnrich",
       "attributes": {
-        "matchPersonInput": "{{formatDates(add(emptyarray, omit(temp, 'outputFields', 'requiredFields')))}}",
+        "matchPersonInput": "{{add(emptyarray, omit(temp, 'outputFields', 'requiredFields'))}}",
         "requiredFields": "{{parameters.requiredFields}}",
         "outputFields": "{{parameters.outputFields}}"
       }
