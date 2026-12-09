@@ -1,0 +1,78 @@
+{
+  "url": "/data/v1/scoops/enrich",
+  "method": "POST",
+
+  "headers": {
+    "content-type": "application/vnd.api+json"
+  },
+
+  "qs": {
+    "page[number]": 1,
+    "page[size]": "{{max(1, min(100, ifempty(parameters.limit, 25)))}}",
+    "sort": "{{if(parameters.sortBy, if(parameters.sortOrder = 'desc', '-', '') + parameters.sortBy, undefined)}}"
+  },
+
+  "body": {
+    "data": {
+      "type": "ScoopEnrich",
+      "attributes": {
+        "companyId": "{{parameters.companyId}}",
+        "companyName": "{{parameters.companyName}}",
+        "companyWebsite": "{{parameters.companyWebsite}}",
+        "publishedStartDate": "{{if(parameters.publishedStartDate, formatDate(parameters.publishedStartDate, 'YYYY-MM-DD'), undefined)}}",
+        "publishedEndDate": "{{if(parameters.publishedEndDate, formatDate(parameters.publishedEndDate, 'YYYY-MM-DD'), undefined)}}",
+        "updatedSinceCreation": "{{parameters.updatedSinceCreation}}",
+        "scoopType": "{{if(parameters.scoopType, toString(parameters.scoopType), undefined)}}",
+        "scoopTopic": "{{if(parameters.scoopTopic, toString(parameters.scoopTopic), undefined)}}",
+        "department": "{{if(parameters.department, toString(parameters.department), undefined)}}",
+        "scoopId": "{{parameters.scoopId}}",
+        "description": "{{parameters.description}}"
+      }
+    }
+  },
+
+  "response": {
+    "iterate": "{{body.data}}",
+    "output": {
+      "scoopId": "{{item.id}}",
+      "publishedDate": "{{item.attributes.publishedDate}}",
+      "originalPublishedDate": "{{item.attributes.originalPublishedDate}}",
+      "description": "{{item.attributes.description}}",
+      "updateText": "{{item.attributes.updateText}}",
+      "link": "{{item.attributes.link}}",
+      "linkText": "{{item.attributes.linkText}}",
+      "topics": "{{item.attributes.topics}}",
+      "types": "{{item.attributes.types}}",
+      "company": "{{item.attributes.company}}",
+      "contacts": "{{item.attributes.contacts}}"
+    },
+    "limit": "{{parameters.limit}}"
+  },
+
+  "pagination": {
+    "qs": {
+      "page[number]": "{{pagination.page}}",
+      "page[size]": "{{max(1, min(100, ifempty(parameters.limit, 25)))}}",
+      "sort": "{{if(parameters.sortBy, if(parameters.sortOrder = 'desc', '-', '') + parameters.sortBy, undefined)}}"
+    },
+    "body": {
+      "data": {
+        "type": "ScoopEnrich",
+        "attributes": {
+          "companyId": "{{parameters.companyId}}",
+          "companyName": "{{parameters.companyName}}",
+          "companyWebsite": "{{parameters.companyWebsite}}",
+          "publishedStartDate": "{{if(parameters.publishedStartDate, formatDate(parameters.publishedStartDate, 'YYYY-MM-DD'), undefined)}}",
+          "publishedEndDate": "{{if(parameters.publishedEndDate, formatDate(parameters.publishedEndDate, 'YYYY-MM-DD'), undefined)}}",
+          "updatedSinceCreation": "{{parameters.updatedSinceCreation}}",
+          "scoopType": "{{if(parameters.scoopType, toString(parameters.scoopType), undefined)}}",
+          "scoopTopic": "{{if(parameters.scoopTopic, toString(parameters.scoopTopic), undefined)}}",
+          "department": "{{if(parameters.department, toString(parameters.department), undefined)}}",
+          "scoopId": "{{parameters.scoopId}}",
+          "description": "{{parameters.description}}"
+        }
+      }
+    },
+    "condition": "{{body.meta.page.number < body.meta.page.total}}"
+  }
+}

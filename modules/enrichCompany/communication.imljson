@@ -1,0 +1,46 @@
+{
+  "url": "/data/v1/companies/enrich",
+  "method": "POST",
+
+  "headers": {
+    "content-type": "application/vnd.api+json"
+  },
+
+  "body": {
+    "data": {
+      "type": "CompanyEnrich",
+      "attributes": {
+        "matchCompanyInput": [
+          {
+            "companyId": "{{parameters.companyId}}",
+            "companyName": "{{parameters.companyName}}",
+            "companyWebsite": "{{parameters.companyWebsite}}",
+            "companyTicker": "{{parameters.companyTicker}}",
+            "companyPhone": "{{parameters.companyPhone}}",
+            "companyFax": "{{parameters.companyFax}}",
+            "companyStreet": "{{parameters.companyStreet}}",
+            "companyCity": "{{parameters.companyCity}}",
+            "companyState": "{{parameters.companyState}}",
+            "companyZipCode": "{{parameters.companyZipCode}}",
+            "companyCountry": "{{parameters.companyCountry}}",
+            "ipAddress": "{{parameters.ipAddress}}"
+          }
+        ],
+        "outputFields": "{{parameters.outputFields}}"
+      }
+    }
+  },
+
+  "response": {
+    "iterate": "{{body.data}}",
+    "output": {
+      "ziCompanyId": "{{if(item.type = 'Company', item.id, null)}}",
+      "matched": "{{item.type = 'Company'}}",
+      "matchStatus": "{{item.meta.matchStatus}}",
+      "limitExceeded": "{{item.meta.matchStatus = 'LIMIT_EXCEEDED'}}",
+      "input": "{{item.meta.input}}",
+      "warnings": "{{item.meta.warnings}}",
+      "company": "{{item.attributes}}"
+    }
+  }
+}

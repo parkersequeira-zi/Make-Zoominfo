@@ -1,0 +1,33 @@
+[
+  { "name": "companyName",    "type": "text", "label": "Company Name" },
+  { "name": "companyWebsite", "type": "text", "label": "Company Website", "help": "Format http://www.example.com. Comma-separated list allowed." },
+  { "name": "industryCodes",  "type": "text", "label": "Industry" },
+
+  { "name": "country", "type": "text", "label": "Country" },
+  { "name": "state",   "type": "text", "label": "State" },
+
+  { "name": "employeeRangeMin", "type": "text",   "label": "Employees Min" },
+  { "name": "employeeRangeMax", "type": "text",   "label": "Employees Max" },
+  { "name": "revenueMin",       "type": "number", "label": "Revenue Min", "help": "In thousands USD. $1M = 1000." },
+  { "name": "revenueMax",       "type": "number", "label": "Revenue Max", "help": "In thousands USD." },
+
+  { "name": "limit", "type": "uinteger", "label": "Limit", "default": 25, "help": "Max results to return." },
+
+  { "name": "companyId",   "type": "text", "label": "Company ID(s)", "advanced": true, "help": "Comma-separated list allowed." },
+  { "name": "companyType", "type": "text", "label": "Company Type", "advanced": true },
+  { "name": "excludeDefunctCompanies", "type": "boolean", "label": "Exclude Defunct Companies", "advanced": true, "default": false },
+
+  { "name": "sortBy", "type": "select", "label": "Sort By", "advanced": true,
+    "options": [
+      { "label": "Revenue", "value": "revenue" },
+      { "label": "Employee Count", "value": "employeeCount" },
+      { "label": "Name", "value": "name" }
+    ]
+  },
+  { "name": "sortOrder", "type": "select", "label": "Sort Order", "advanced": true, "default": "desc",
+    "options": [
+      { "label": "Descending", "value": "desc" },
+      { "label": "Ascending", "value": "asc" }
+    ]
+  }
+]

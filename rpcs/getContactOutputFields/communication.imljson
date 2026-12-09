@@ -1,0 +1,15 @@
+{
+  "url": "/data/v1/lookup/enrich",
+  "method": "GET",
+  "qs": {
+    "filter[entity]": "contact",
+    "filter[fieldType]": "output"
+  },
+  "response": {
+    "iterate": "{{body.data}}",
+    "output": {
+      "label": "{{item.attributes.fieldName}}",
+      "value": "{{item.attributes.fieldName}}"
+    }
+  }
+}

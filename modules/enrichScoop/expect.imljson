@@ -1,0 +1,158 @@
+[
+    {
+        "type": "separator",
+        "label": "One of the following is required"
+    },
+    {
+        "name": "companyId",
+        "type": "text",
+        "label": "Company ID",
+        "help": "ZoomInfo unique identifier for the company. Will accept a comma-separated list.",
+        "rpc": {
+            "label": "ID Finder",
+            "url": "rpc://companyId",
+            "parameters": [
+                {
+					"type": "html",
+					"label": "<div style='color: #205671; background: #E8F6FF; border-radius: 5px; padding: 12px 16px 12px 16px; font-size: 12px;'>If you don't see the result you're looking for, try more specific search criteria.</div>"
+				},
+                {
+                    "name": "companyName",
+                    "type": "text",
+                    "label": "Company Name",
+                    "required": true,
+                    "help": "Enter a full or partial name to narrow down your search results. For example, `ZoomInfo Holdings` or `ZoomInfo`."
+                }
+            ]
+        }
+    },
+    {
+        "name": "companyName",
+        "type": "text",
+        "label": "Company Name",
+        "help": "Enter a full or partial name to narrow down your search results. For example, `ZoomInfo Holdings` or `ZoomInfo`."
+    },
+    {
+        "name": "companyWebsite",
+        "type": "text",
+        "label": "Company Website"
+    },
+    {
+        "type": "separator",
+        "label": "Optional - Used for data enrichment"
+    },
+    {
+        "name": "scoopId",
+        "type": "text",
+        "label": "Scoop ID",
+        "help": "ZoomInfo unique identifier for a scoop. Will accept a comma-separated list.",
+        "rpc": {
+            "label": "ID Finder",
+            "url": "rpc://scoopId",
+            "parameters": [
+                {
+					"type": "html",
+					"label": "<div style='color: #205671; background: #E8F6FF; border-radius: 5px; padding: 12px 16px 12px 16px; font-size: 12px;'>If you don't see the result you're looking for, try more specific search criteria.</div>"
+				},
+                {
+                    "name": "description",
+                    "type": "text",
+                    "label": "Scoop Description",
+                    "help": "A piece of scoop decription to perform a partial search."
+                }
+            ]
+        }
+    },
+    {
+        "name": "description",
+        "type": "text",
+        "label": "Scoop Description",
+        "help": "Search for scoops based on description by using scoop-related keywords. Avoid spaces and full sentences. Will accept a comma-separated list of keywords."
+    },
+    {
+        "name": "scoopType",
+        "type": "select",
+        "label": "Scoop Type",
+        "options": "rpc://scoopTypes",
+        "help": "Retrieve scoops based on type (for example, `earnings`, `awards`, `partnerships` and so on)."
+    },
+    {
+        "name": "scoopTopic",
+        "type": "select",
+        "label": "Scoop Topic",
+        "options": "rpc://scoopTopics",
+        "help": "Retrieve scoops based on topic (for example, `integrations`, `technology`, `compliance` and so on)."
+    },
+    {
+        "name": "department",
+        "type": "select",
+        "label": "Department",
+        "options": "rpc://scoopDepartment",
+        "help": "Retrieve scoops based on department."
+    },
+    {
+        "name": "publishedStartDate",
+        "type": "date",
+        "label": "Published Start Date",
+        "help": "Starting date to search for scoops based on when published."
+    },
+    {
+        "name": "publishedEndDate",
+        "type": "date",
+        "label": "Published End Date",
+        "help": "Ending date to search for scoops based on when published."
+    },
+    {
+        "name": "updatedSinceCreation",
+        "type": "boolean",
+        "label": "Updated Since Creation",
+        "required": true,
+        "default": false,
+        "help": "Include scoops that have been updated since **Published Start Date** ."
+    },
+    {
+        "name": "limit",
+        "type": "number",
+        "label": "Limit",
+        "default": 10,
+        "help": "Maximum number of returned results (bundles)."
+    },
+    {
+        "name": "sortBy",
+        "label": "Sort By",
+        "type": "select",
+        "advanced": true,
+        "help": "Sorts results by valid output fields.",
+        "validate": false,
+        "options": [
+            {
+                "label": "Scoop ID",
+                "value": "scoopId"
+            },
+            {
+                "label": "Original Published Date",
+                "value": "originalPublishedDate"
+            },
+            {
+                "label": "Description",
+                "value": "description"
+            }
+        ]
+    },
+    {
+        "name": "sortOrder",
+        "label": "Sort Order",
+        "type": "select",
+        "advanced": true,
+        "options": [
+            {
+                "label": "Ascending",
+                "value": "asc"
+            },
+            {
+                "label": "Descending",
+                "value": "desc"
+            }
+        ]
+    }
+]

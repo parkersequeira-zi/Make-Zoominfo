@@ -1,0 +1,9 @@
+{
+	"attachedAccounts": [
+		"oauth-2"
+	],
+	"crud": "read",
+	"description": "Returns a list of companies that meet the specified search criteria.",
+	"label": "Search Company",
+	"typeId": 9
+}

@@ -1,0 +1,32 @@
+{
+  "url": "/data/v1/contacts/search",
+  "method": "POST",
+
+  "headers": {
+    "content-type": "application/vnd.api+json"
+  },
+
+  "qs": {
+    "page[number]": 1,
+    "page[size]": 100
+  },
+
+  "body": {
+    "data": {
+      "type": "ContactSearch",
+      "attributes": {
+        "fullName": "{{parameters.fullName}}"
+      }
+    }
+  },
+
+  "response": {
+    "iterate": "{{body.data}}",
+    "output": {
+      // Job title and employer are what actually disambiguate two people with the same name.
+      // `company` is an object on this response, so read its `name` rather than interpolating it.
+      "label": "{{item.attributes.firstName}} {{item.attributes.lastName}}{{if(item.attributes.jobTitle, ' — ' + item.attributes.jobTitle, '')}}{{if(item.attributes.company.name, ' @ ' + item.attributes.company.name, '')}}",
+      "value": "{{item.id}}"
+    }
+  }
+}

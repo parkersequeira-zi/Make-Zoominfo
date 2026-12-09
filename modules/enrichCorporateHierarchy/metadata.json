@@ -1,0 +1,9 @@
+{
+	"attachedAccounts": [
+		"oauth-2"
+	],
+	"crud": "read",
+	"description": "Enriches company corporate hierarchy information by its unique identifier.",
+	"label": "Enrich Hierarchy",
+	"typeId": 9
+}

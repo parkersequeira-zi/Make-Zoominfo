@@ -1,0 +1,125 @@
+{
+  "authorize": {
+    "url": "https://api.zoominfo.com/gtm/oauth/v1/authorize",
+    "temp": {
+      "code_verifier": "{{replace(uuid, '/-/g', '') + replace(uuid, '/-/g', '')}}"
+    },
+    "qs": {
+      "response_type": "code",
+      "client_id": "{{ifempty(parameters.clientId, common.clientId)}}",
+      "redirect_uri": "{{oauth.localRedirectUri}}",
+      "scope": "{{join(distinct(merge(oauth.scope, ifempty(parameters.scopes, emptyarray))), ' ')}}",
+      "code_challenge": "{{replace(replace(replace(sha256(temp.code_verifier, 'base64'), '/\\+/g', '-'), '/\\//g', '_'), '=', '')}}",
+      "code_challenge_method": "S256"
+    },
+    "response": {
+      "temp": {
+        "code": "{{query.code}}",
+        "code_verifier": "{{temp.code_verifier}}"
+      }
+    }
+  },
+
+  "token": {
+    "url": "https://api.zoominfo.com/gtm/oauth/v1/token",
+    "method": "POST",
+    "type": "urlencoded",
+    "headers": {
+      "authorization": "Basic {{base64(ifempty(parameters.clientId, common.clientId) + ':' + ifempty(parameters.clientSecret, common.clientSecret))}}",
+      "accept": "application/json"
+    },
+    "body": {
+      "grant_type": "authorization_code",
+      "code": "{{temp.code}}",
+      "redirect_uri": "{{oauth.localRedirectUri}}",
+      "code_verifier": "{{temp.code_verifier}}"
+    },
+    "response": {
+      "data": {
+        "accessToken": "{{body.access_token}}",
+        "refreshToken": "{{body.refresh_token}}",
+        "expires": "{{addSeconds(now, body.expires_in)}}"
+      },
+      "expires": "{{addDays(now, 30)}}",
+      "error": {
+        "message": "[{{statusCode}}] {{ifempty(body.error_description, ifempty(body.error, 'Token exchange failed.'))}}"
+      }
+    },
+    "log": {
+      "sanitize": [
+        "request.headers.authorization",
+        "request.body.code",
+        "request.body.code_verifier",
+        "response.body.access_token",
+        "response.body.refresh_token",
+        "response.body.id_token"
+      ]
+    }
+  },
+
+  "refresh": {
+    "condition": "{{data.expires < addMinutes(now, 5)}}",
+    "url": "https://api.zoominfo.com/gtm/oauth/v1/token",
+    "method": "POST",
+    "type": "urlencoded",
+    "headers": {
+      "authorization": "Basic {{base64(ifempty(parameters.clientId, common.clientId) + ':' + ifempty(parameters.clientSecret, common.clientSecret))}}",
+      "accept": "application/json"
+    },
+    "body": {
+      "grant_type": "refresh_token",
+      "refresh_token": "{{data.refreshToken}}"
+    },
+    "response": {
+      "data": {
+        "accessToken": "{{body.access_token}}",
+        "refreshToken": "{{ifempty(body.refresh_token, data.refreshToken)}}",
+        "expires": "{{addSeconds(now, body.expires_in)}}"
+      },
+      "expires": "{{addDays(now, 30)}}",
+      "error": {
+        "message": "[{{statusCode}}] {{ifempty(body.error_description, ifempty(body.error, 'Refresh failed. The refresh token may have already been used — ZoomInfo rotates them on every exchange.'))}}"
+      }
+    },
+    "log": {
+      "sanitize": [
+        "request.headers.authorization",
+        "request.body.refresh_token",
+        "response.body.access_token",
+        "response.body.refresh_token",
+        "response.body.id_token"
+      ]
+    }
+  },
+  // `info` runs when the account is created and whenever Make re-verifies it. Keep it cheap and
+  // make sure it needs only the narrowest scope the app requests, or creating a connection fails
+  // for users who are otherwise fine.
+  "info": {
+    "url": "https://api.zoominfo.com/gtm/data/v1/users/usage",
+    "method": "GET",
+    "headers": {
+      "authorization": "Bearer {{connection.accessToken}}",
+      "accept": "application/vnd.api+json"
+    },
+    "response": {
+      // No `uid` on purpose. It was `body.data[1].id`, the id of the first *usage record* — not a
+      // stable identity for the connected user, so it churns whenever that array reorders and
+      // Make stops recognising the account as the same one. Set this only once ZoomInfo's own
+      // identity field is confirmed (a /users/me-style endpoint, or a user id inside the usage
+      // payload that is documented as stable). Without it Make just falls back to the label.
+      "metadata": {
+        "type": "text",
+        // `body.scope` was here and does not exist — this endpoint returns JSON:API, which has no
+        // top-level `scope`, so it always rendered blank. Granted scopes are a property of the
+        // token, not of this response; read them from the connection detail view instead.
+        "value": "ZoomInfo · refresh={{if(data.refreshToken, 'YES', 'NO')}}"
+      },
+      "error": {
+        "message": "[{{statusCode}}] {{ifempty(body.errors[1].detail, 'Could not validate the ZoomInfo connection.')}}"
+      }
+    },
+    "log": {
+      "sanitize": ["request.headers.authorization"]
+    }
+  }
+}

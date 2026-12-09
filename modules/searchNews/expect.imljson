@@ -1,0 +1,46 @@
+[
+    {
+        "name": "categories",
+        "label": "Categories",
+        "type": "select",
+        "multiple": true,
+        "help": "Category of news articles.",
+        "options": "rpc://newsCategories"
+    },
+    {
+        "name": "url",
+        "label": "Search URL",
+        "type": "array",
+        "help": "Search news by text contained in URL strings.",
+        "spec": {
+            "label": "Search Item",
+            "type": "text",
+            "validate": {
+                "min": 5
+            }
+        }
+
+    },
+    {
+        "name": "pageDateMin",
+        "label": "Earliest Publishing Date",
+        "type": "date",
+        "time": false,
+        "help": "Specify the earliest publishing date for news articles returned. Will return all news articles published on or after the specified date."
+    },
+    {
+        "name": "pageDateMax",
+        "label": "Latest Publishing Date",
+        "type": "date",
+        "time": false,
+        "help": "Specify the latest publishing date for news articles returned. Will return all news articles published on or before the specified date."
+    },
+    {
+        "name": "limit",
+        "type": "number",
+        "label": "Limit",
+        "default": 10,
+        "required": true,
+        "help": "Maximum number of returned results (bundles)."
+    }
+]

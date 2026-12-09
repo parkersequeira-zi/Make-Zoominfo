@@ -1,0 +1,8 @@
+[
+  { "name": "contactId",            "type": "text",   "label": "Contact ID", "help": "JSON:API resource id — a string. Expected to be the lookalike's ZoomInfo Person ID; unconfirmed until a live response is captured." },
+  { "name": "rank",                 "type": "number", "label": "Rank", "help": "1 is the most similar contact." },
+  { "name": "score",                "type": "number", "label": "Similarity Score", "help": "0 to 1. Higher is more similar to the reference person." },
+  { "name": "lookalikePersonBrief", "type": "text",   "label": "Lookalike Brief", "help": "Free-text description of the lookalike contact." },
+  { "name": "referencePersonId",    "type": "number", "label": "Reference Person ID", "help": "The person the search was based on. Repeated on every result." },
+  { "name": "referencePersonBrief", "type": "text",   "label": "Reference Person Brief", "help": "Free-text description of the reference person. Repeated on every result." }
+]

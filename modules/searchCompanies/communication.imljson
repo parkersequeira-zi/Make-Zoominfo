@@ -1,0 +1,80 @@
+{
+  "url": "/data/v1/companies/search",
+  "method": "POST",
+
+  "headers": {
+    "content-type": "application/vnd.api+json"
+  },
+
+  "qs": {
+    "page[number]": 1,
+    "page[size]": "{{max(1, min(100, ifempty(parameters.limit, 25)))}}",
+    "sort": "{{if(parameters.sortBy, if(parameters.sortOrder = 'desc', '-', '') + parameters.sortBy, undefined)}}"
+  },
+
+  "body": {
+    "data": {
+      "type": "CompanySearch",
+      "attributes": {
+        "companyName": "{{parameters.companyName}}",
+        "companyWebsite": "{{parameters.companyWebsite}}",
+        "companyId": "{{parameters.companyId}}",
+        "companyType": "{{parameters.companyType}}",
+        "industryCodes": "{{parameters.industryCodes}}",
+        "country": "{{parameters.country}}",
+        "state": "{{parameters.state}}",
+        "employeeRangeMin": "{{parameters.employeeRangeMin}}",
+        "employeeRangeMax": "{{parameters.employeeRangeMax}}",
+        "revenueMin": "{{parameters.revenueMin}}",
+        "revenueMax": "{{parameters.revenueMax}}",
+        "excludeDefunctCompanies": "{{parameters.excludeDefunctCompanies}}"
+      }
+    }
+  },
+
+  "response": {
+    "iterate": "{{body.data}}",
+    "output": {
+      "id": "{{item.id}}",
+      "name": "{{item.attributes.name}}",
+      "website": "{{item.attributes.website}}",
+      "city": "{{item.attributes.city}}",
+      "state": "{{item.attributes.state}}",
+      "country": "{{item.attributes.country}}",
+      "revenue": "{{item.attributes.revenue}}",
+      "employeeCount": "{{item.attributes.employeeCount}}",
+      "logo": "{{item.attributes.logo}}",
+      "underManagement": "{{item.attributes.managementStatus.underManagement}}",
+      "purchaseDate": "{{item.attributes.managementStatus.purchaseDate}}"
+    },
+    "limit": "{{parameters.limit}}"
+  },
+
+  "pagination": {
+    "qs": {
+      "page[number]": "{{pagination.page}}",
+      "page[size]": "{{max(1, min(100, ifempty(parameters.limit, 25)))}}",
+      "sort": "{{if(parameters.sortBy, if(parameters.sortOrder = 'desc', '-', '') + parameters.sortBy, undefined)}}"
+    },
+    "body": {
+      "data": {
+        "type": "CompanySearch",
+        "attributes": {
+          "companyName": "{{parameters.companyName}}",
+          "companyWebsite": "{{parameters.companyWebsite}}",
+          "companyId": "{{parameters.companyId}}",
+          "companyType": "{{parameters.companyType}}",
+          "industryCodes": "{{parameters.industryCodes}}",
+          "country": "{{parameters.country}}",
+          "state": "{{parameters.state}}",
+          "employeeRangeMin": "{{parameters.employeeRangeMin}}",
+          "employeeRangeMax": "{{parameters.employeeRangeMax}}",
+          "revenueMin": "{{parameters.revenueMin}}",
+          "revenueMax": "{{parameters.revenueMax}}",
+          "excludeDefunctCompanies": "{{parameters.excludeDefunctCompanies}}"
+        }
+      }
+    },
+    "condition": "{{body.meta.page.number < body.meta.page.total}}"
+  }
+}

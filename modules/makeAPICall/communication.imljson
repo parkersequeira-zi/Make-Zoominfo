@@ -1,0 +1,22 @@
+{
+  "url": "{{parameters.url}}",
+  "method": "{{parameters.method}}",
+  "body": "{{parameters.body}}",
+  "type": "text",
+
+  "qs": {
+    "{{...}}": "{{toCollection(parameters.qs, 'key', 'value')}}"
+  },
+
+  "headers": {
+    "{{...}}": "{{toCollection(parameters.headers, 'key', 'value')}}"
+  },
+
+  "response": {
+    "output": {
+      "body": "{{body}}",
+      "headers": "{{headers}}",
+      "statusCode": "{{statusCode}}"
+    }
+  }
+}

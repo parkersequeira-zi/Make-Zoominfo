@@ -1,0 +1,10 @@
+{
+	"attachedAccounts": [
+		"oauth-3",
+		"oauth-4"
+	],
+	"crud": "read",
+	"description": "Enriches company intent information by its unique identifier.",
+	"label": "Enrich Intent",
+	"typeId": 9
+}

@@ -1,0 +1,9 @@
+{
+	"attachedAccounts": [
+		"oauth-2"
+	],
+	"crud": "read",
+	"description": "Enriches company information by its unique identifier.",
+	"label": "Enrich Company",
+	"typeId": 9
+}

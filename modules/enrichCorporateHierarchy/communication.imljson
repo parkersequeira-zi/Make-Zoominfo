@@ -1,0 +1,39 @@
+{
+  "url": "/data/v1/companies/corporate-hierarchy/enrich",
+  "method": "POST",
+
+  "headers": {
+    "content-type": "application/vnd.api+json"
+  },
+
+  "body": {
+    "data": {
+      "type": "CorporateHierarchyEnrich",
+      "attributes": {
+        "matchCompanyInput": [
+          {
+            "companyId": "{{parameters.companyId}}",
+            "companyName": "{{parameters.companyName}}",
+            "companyWebsite": "{{parameters.companyWebsite}}"
+          }
+        ],
+        "outputFields": "{{parameters.outputFields}}"
+      }
+    }
+  },
+
+  "response": {
+    "iterate": "{{body.data}}",
+    "output": {
+      "ziCompanyId": "{{if(item.type = 'CorporateHierarchy', item.id, null)}}",
+      "matched": "{{item.type = 'CorporateHierarchy'}}",
+      "matchStatus": "{{item.meta.matchStatus}}",
+      "limitExceeded": "{{item.meta.matchStatus = 'LIMIT_EXCEEDED'}}",
+      "input": "{{item.meta.input}}",
+      "warnings": "{{item.meta.warnings}}",
+      "companyId": "{{item.attributes.companyId}}",
+      "parentage": "{{item.attributes.parentage}}",
+      "familyTree": "{{item.attributes.familyTree}}"
+    }
+  }
+}

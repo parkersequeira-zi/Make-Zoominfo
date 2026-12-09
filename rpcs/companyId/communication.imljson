@@ -1,0 +1,33 @@
+{
+  "url": "/data/v1/companies/search",
+  "method": "POST",
+
+  "headers": {
+    "content-type": "application/vnd.api+json"
+  },
+
+  "qs": {
+    "page[number]": 1,
+    "page[size]": 100
+  },
+
+  "body": {
+    "data": {
+      "type": "CompanySearch",
+      "attributes": {
+        "companyName": "{{parameters.companyName}}"
+      }
+    }
+  },
+
+  "response": {
+    "iterate": "{{body.data}}",
+    "output": {
+      // Website and location disambiguate the many same-named companies ZoomInfo carries.
+      // ifempty guards are needed: city/state are frequently absent on non-US records, and a bare
+      // concatenation would render "Acme —  (, )".
+      "label": "{{item.attributes.name}}{{if(item.attributes.website, ' — ' + item.attributes.website, '')}}{{if(item.attributes.city, ' (' + item.attributes.city + ifempty(', ' + item.attributes.state, '') + ')', '')}}",
+      "value": "{{item.id}}"
+    }
+  }
+}

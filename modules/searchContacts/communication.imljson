@@ -1,0 +1,92 @@
+{
+  "url": "/data/v1/contacts/search",
+  "method": "POST",
+
+  "headers": {
+    "content-type": "application/vnd.api+json"
+  },
+
+  "qs": {
+    "page[number]": 1,
+    "page[size]": "{{max(1, min(100, ifempty(parameters.limit, 25)))}}",
+    "sort": "{{if(parameters.sortBy, if(parameters.sortOrder = 'desc', '-', '') + parameters.sortBy, undefined)}}"
+  },
+
+  "body": {
+    "data": {
+      "type": "ContactSearch",
+      "attributes": {
+        "personId": "{{parameters.personId}}",
+        "emailAddress": "{{parameters.emailAddress}}",
+        "phone": "{{if(parameters.phone, add(emptyarray, parameters.phone), undefined)}}",
+        "fullName": "{{parameters.fullName}}",
+        "companyName": "{{parameters.companyName}}",
+        "jobTitle": "{{parameters.jobTitle}}",
+        "managementLevel": "{{parameters.managementLevel}}",
+        "department": "{{parameters.department}}",
+        "boardMember": "{{parameters.boardMember}}",
+        "lastUpdatedDateAfter": "{{if(parameters.lastUpdatedDateAfter, formatDate(parameters.lastUpdatedDateAfter; 'YYYY-MM-DD'), undefined)}}"
+      }
+    }
+  },
+
+  "response": {
+    "iterate": "{{body.data}}",
+    "output": {
+      "ziContactId": "{{item.id}}",
+      "firstName": "{{item.attributes.firstName}}",
+      "middleName": "{{item.attributes.middleName}}",
+      "lastName": "{{item.attributes.lastName}}",
+      "jobTitle": "{{item.attributes.jobTitle}}",
+      "managementLevel": "{{item.attributes.managementLevel}}",
+      "school": "{{item.attributes.school}}",
+      "contactAccuracyScore": "{{item.attributes.contactAccuracyScore}}",
+      "validDate": "{{item.attributes.validDate}}",
+      "lastUpdatedDate": "{{item.attributes.lastUpdatedDate}}",
+      "company": "{{item.attributes.company}}",
+      "directPhoneDoNotCall": "{{item.attributes.directPhoneDoNotCall}}",
+      "mobilePhoneDoNotCall": "{{item.attributes.mobilePhoneDoNotCall}}",
+      "hasEmail": "{{item.attributes.hasEmail}}",
+      "hasSupplementalEmail": "{{item.attributes.hasSupplementalEmail}}",
+      "hasDirectPhone": "{{item.attributes.hasDirectPhone}}",
+      "hasMobilePhone": "{{item.attributes.hasMobilePhone}}",
+      "hasCompanyIndustry": "{{item.attributes.hasCompanyIndustry}}",
+      "hasCompanyPhone": "{{item.attributes.hasCompanyPhone}}",
+      "hasCompanyStreet": "{{item.attributes.hasCompanyStreet}}",
+      "hasCompanyState": "{{item.attributes.hasCompanyState}}",
+      "hasCompanyZipCode": "{{item.attributes.hasCompanyZipCode}}",
+      "hasCompanyCountry": "{{item.attributes.hasCompanyCountry}}",
+      "hasCompanyRevenue": "{{item.attributes.hasCompanyRevenue}}",
+      "hasCompanyEmployeeCount": "{{item.attributes.hasCompanyEmployeeCount}}",
+      "underManagement": "{{item.attributes.managementStatus.underManagement}}",
+      "purchaseDate": "{{item.attributes.managementStatus.purchaseDate}}"
+    },
+    "limit": "{{parameters.limit}}"
+  },
+
+  "pagination": {
+    "qs": {
+      "page[number]": "{{pagination.page}}",
+      "page[size]": "{{max(1, min(100, ifempty(parameters.limit, 25)))}}",
+      "sort": "{{if(parameters.sortBy, if(parameters.sortOrder = 'desc', '-', '') + parameters.sortBy, undefined)}}"
+    },
+    "body": {
+      "data": {
+        "type": "ContactSearch",
+        "attributes": {
+          "personId": "{{parameters.personId}}",
+          "emailAddress": "{{parameters.emailAddress}}",
+          "phone": "{{if(parameters.phone, add(emptyarray, parameters.phone), undefined)}}",
+          "fullName": "{{parameters.fullName}}",
+          "companyName": "{{parameters.companyName}}",
+          "jobTitle": "{{parameters.jobTitle}}",
+          "managementLevel": "{{parameters.managementLevel}}",
+          "department": "{{parameters.department}}",
+          "boardMember": "{{parameters.boardMember}}",
+          "lastUpdatedDateAfter": "{{if(parameters.lastUpdatedDateAfter, formatDate(parameters.lastUpdatedDateAfter; 'YYYY-MM-DD'), undefined)}}"
+        }
+      }
+    },
+    "condition": "{{body.meta.page.number < body.meta.page.total}}"
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "baseUrl": "https://api.zoominfo.com/gtm",
+
+  // content-type is intentionally NOT set here — it would be sent on bodyless GETs too.
+  // Each module that sends a body sets its own `content-type: application/vnd.api+json`.
+  "headers": {
+    "authorization": "Bearer {{connection.accessToken}}",
+    "accept": "application/vnd.api+json"
+  },
+
+  "response": {
+    "type": "json",
+    // statusCode must be part of this. Without it, any response whose body has neither
+    // `error` nor `errors` — an empty 204, or a gateway failure that isn't JSON:API shaped —
+    // evaluates true and passes through as a success.
+    "valid": "{{statusCode < 400 && !body.error && !body.errors}}",
+    "error": {
+      "400": {
+        "message": "[{{statusCode}} - {{ifempty(body.errors[1].code, ifempty(body.error.code, ifempty(body.error, 'no-code')))}}] {{ifempty(body.errors[1].detail, ifempty(body.error_description, ifempty(body.error.message, ifempty(body.detail, 'Bad request. Check field names, enum values, and that page[number] is 100 or less. Code PFAPI0011 means the credit limit was reached.'))))}}{{if(body.errors[1].source.pointer, ' (at ' + body.errors[1].source.pointer + ')', '')}}{{if(body.errors[1].id, ' · trace ' + body.errors[1].id, if(body.error.requestId, ' · requestId ' + body.error.requestId, ''))}}"
+      },
+      "401": {
+        "type": "InvalidAccessTokenError",
+        "message": "[{{statusCode}} - {{ifempty(body.errors[1].code, ifempty(body.error.code, ifempty(body.error, 'ZI0001')))}}] {{ifempty(body.errors[1].detail, ifempty(body.error_description, ifempty(body.error.message, 'Your session has expired. Please reconnect your ZoomInfo account.')))}}"
+      },
+      "402": {
+        "message": "[{{statusCode}} - {{ifempty(body.errors[1].code, ifempty(body.error.code, 'no-code'))}}] {{ifempty(body.errors[1].detail, ifempty(body.error.message, 'This enrichment cannot be processed for your account. Check your credit balance and Records Under Management limit.'))}}"
+      },
+      "403": {
+        "message": "[{{statusCode}} - {{ifempty(body.errors[1].code, ifempty(body.error.code, 'no-code'))}}] {{ifempty(body.errors[1].detail, ifempty(body.error.message, 'This connection does not have the required scope/entitlement for this resource. ZI0002 = missing OAuth scope, ZI0003 = no endpoint entitlement.'))}}"
+      },
+      "404": {
+        "message": "[{{statusCode}} - {{ifempty(body.errors[1].code, ifempty(body.error.code, 'no-code'))}}] {{ifempty(body.errors[1].detail, ifempty(body.error_description, ifempty(body.error.message, 'Not found. On this API a 404 with code ZI9998 (No static resource ...) means the WRONG HTTP METHOD — the gateway returns 404 instead of 405. Check the module method before the path.')))}}{{if(body.errors[1].id, ' · trace ' + body.errors[1].id, '')}}"
+      },
+      "415": {
+        "message": "[{{statusCode}}] {{ifempty(body.errors[1].detail, ifempty(body.error_description, ifempty(body.error.message, 'Unsupported content type. Data endpoints expect application/vnd.api+json; OAuth token requests expect application/x-www-form-urlencoded.')))}}"
+      },
+      "422": {
+        "message": "[{{statusCode}} - {{ifempty(body.errors[1].code, ifempty(body.error.code, 'no-code'))}}] {{ifempty(body.errors[1].detail, ifempty(body.error.message, 'Unprocessable request. A required identifier is missing.'))}}{{if(body.errors[1].source.pointer, ' (at ' + body.errors[1].source.pointer + ')', '')}}"
+      },
+      "429": {
+        "type": "RateLimitError",
+        "message": "[{{statusCode}} - {{ifempty(body.errors[1].code, ifempty(body.error.code, 'ZI0004'))}}] Rate limit exceeded on the {{ifempty(get(headers, 'x-ratelimit-rejected-bucket'), 'unknown')}} window. Retry after {{ifempty(get(headers, 'retry-after'), '?')}}s. Remaining — sec:{{ifempty(get(headers, 'x-ratelimit-remaining-second'), '?')}} hour:{{ifempty(get(headers, 'x-ratelimit-remaining-hour'), '?')}} day:{{ifempty(get(headers, 'x-ratelimit-remaining-day'), '?')}}"
+      },
+      "500": {
+        "message": "[{{statusCode}}] {{ifempty(body.errors[1].detail, ifempty(body.error.message, 'Internal server error. Please retry.'))}}{{if(body.errors[1].id, ' · trace ' + body.errors[1].id, if(body.error.requestId, ' · requestId ' + body.error.requestId, ''))}}"
+      },
+      "504": {
+        "message": "[{{statusCode}}] {{ifempty(body.errors[1].detail, ifempty(body.error.message, 'Gateway timeout. Reduce request size/complexity and retry.'))}}{{if(body.errors[1].id, ' · trace ' + body.errors[1].id, if(body.error.requestId, ' · requestId ' + body.error.requestId, ''))}}"
+      },
+      "message": "[{{statusCode}} - {{ifempty(body.errors[1].code, ifempty(body.error.code, ifempty(body.error, 'no-code')))}}] {{ifempty(body.errors[1].detail, ifempty(body.error_description, ifempty(body.error.message, ifempty(body.detail, 'Something went wrong. Please try again.'))))}}{{if(body.errors[1].id, ' · trace ' + body.errors[1].id, if(body.error.requestId, ' · requestId ' + body.error.requestId, ''))}}"
+    }
+  },
+
+  // The OAuth-only entries are harmless here and cost nothing; keep them so a module that
+  // ever posts a token-shaped body can't leak one.
+  "log": {
+    "sanitize": [
+      "request.headers.authorization",
+      "request.body.code",
+      "request.body.code_verifier",
+      "request.body.refresh_token",
+      "response.body.access_token",
+      "response.body.refresh_token",
+      "response.body.id_token"
+    ]
+  }
+}

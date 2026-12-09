@@ -1,0 +1,19 @@
+{
+  "url": "/data/v1/lookup/enrich",
+  "method": "GET",
+
+  "qs": {
+    "filter[entity]": "{{parameters.entity}}",
+    "filter[fieldType]": "{{parameters.fieldType}}"
+  },
+
+  "response": {
+    "iterate": "{{body.data}}",
+    "output": {
+      "fieldName": "{{item.attributes.fieldName}}",
+      "fieldType": "{{item.attributes.fieldType}}",
+      "description": "{{item.attributes.description}}",
+      "accessGranted": "{{item.attributes.accessGranted}}"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+    "url": "/lookup/inputfields/company/enrich",
+    "method": "GET",
+    "response": {
+        "limit": 300,
+        "output": "{{enrichInputFields(body, defineRequiredInput('company'))}}"
+    }
+}

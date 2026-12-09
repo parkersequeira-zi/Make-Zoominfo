@@ -1,0 +1,10 @@
+{
+	"attachedAccounts": [
+		"oauth-3",
+		"oauth-4"
+	],
+	"crud": "read",
+	"description": "Returns information about a contact by its unique identifier.",
+	"label": "Get a Contact",
+	"typeId": 9
+}

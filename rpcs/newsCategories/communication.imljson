@@ -1,0 +1,11 @@
+{
+    "url": "/lookup/news/categories",
+    "method": "GET",
+    "response": {
+        "iterate": "{{body}}",
+        "output": {
+            "label": "{{item}}",
+            "value": "{{item}}"
+        }
+    }
+}

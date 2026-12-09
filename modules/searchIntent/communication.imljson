@@ -1,0 +1,51 @@
+{
+    "url": "/search/intent",
+    "method": "POST",
+    "body": {
+        "rpp": "{{min(100, parameters.limit)}}", //max. results per page
+        "sortOrder": "{{ifempty(parameters.sortOrder, 'desc')}}", //or "asc"
+        "sortBy": "{{parameters.sortBy}}",
+        /////////////////////////////////////////////////////////////////////
+        "companyId": "{{parameters.companyId}}",
+        "companyName": "{{parameters.companyName}}",
+        "companyWebsite": "{{parameters.companyWebsite}}",
+        "topics": "{{parameters.topics}}",
+        "signalStartDate": "{{formatDate(parameters.signalStartDate; 'YYYY-MM-DD')}}",
+        "signalEndDate": "{{formatDate(parameters.signalEndDate; 'YYYY-MM-DD')}}",
+        "signalScoreMin": "{{parameters.signalScoreMin}}",
+        "signalScoreMax": "{{parameters.signalScoreMax}}",
+        "audienceStrengthMin": "{{parameters.audienceStrengthMin}}",
+        "audienceStrengthMax": "{{parameters.audienceStrengthMax}}",
+        "findRecommendedContacts": "{{parameters.findRecommendedContacts}}"
+    },
+    "response": {
+        "temp": {
+            "totalResults": "{{ifempty(temp.totalResults; 0 ) + body.totalResults}}"
+        },
+        "iterate": "{{body.data}}",
+        "output": "{{formatOutput(item)}}",
+        "limit": "{{parameters.limit}}"
+    },
+    "pagination": {
+        "body": {
+            "page": "{{pagination.page}}",
+            /////////////////////////////////////////////////////////////////////
+            "rpp": "{{min(100, parameters.limit)}}", //max. results per page
+            "sortOrder": "{{ifempty(parameters.sortOrder, 'desc')}}", //or "asc"
+            "sortBy": "{{parameters.sortBy}}",
+            /////////////////////////////////////////////////////////////////////
+            "companyId": "{{parameters.companyId}}",
+            "companyName": "{{parameters.companyName}}",
+            "companyWebsite": "{{parameters.companyWebsite}}",
+            "topics": "{{parameters.topics}}",
+            "signalStartDate": "{{formatDate(parameters.signalStartDate; 'YYYY-MM-DD')}}",
+            "signalEndDate": "{{formatDate(parameters.signalEndDate; 'YYYY-MM-DD')}}",
+            "signalScoreMin": "{{parameters.signalScoreMin}}",
+            "signalScoreMax": "{{parameters.signalScoreMax}}",
+            "audienceStrengthMin": "{{parameters.audienceStrengthMin}}",
+            "audienceStrengthMax": "{{parameters.audienceStrengthMax}}",
+            "findRecommendedContacts": "{{parameters.findRecommendedContacts}}"
+        },
+        "condition": "{{body.maxResults !== temp.totalResults}}"
+    }
+}

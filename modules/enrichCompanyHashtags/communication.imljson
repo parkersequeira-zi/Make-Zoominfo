@@ -1,0 +1,38 @@
+{
+  "url": "/data/v1/companies/hashtags/enrich",
+  "method": "POST",
+
+  "headers": {
+    "content-type": "application/vnd.api+json"
+  },
+
+  "body": {
+    "data": {
+      "type": "HashtagEnrich",
+      "attributes": {
+        "companyId": "{{parameters.companyId}}"
+      }
+    }
+  },
+
+  "response": {
+    "iterate": "{{body.data}}",
+    "output": {
+      "hashtagId": "{{item.id}}",
+      "label": "{{item.attributes.label}}",
+      "displayLabel": "{{item.attributes.displayLabel}}",
+      "searchString": "{{item.attributes.searchString}}",
+      "description": "{{item.attributes.description}}",
+      "group": "{{item.attributes.group}}",
+      "parentCategory": "{{item.attributes.parentCategory}}",
+      "priority": "{{item.attributes.priority}}",
+      "displayScore": "{{item.attributes.displayScore}}",
+      "hidden": "{{item.attributes.hidden}}",
+      "categorizedFlag": "{{item.attributes.categorizedFlag}}"
+    },
+    // Plain output cap, not a page size — see the check:allow-no-pagination note above.
+    // max(1, ...) guards the old bug where `limit` had no minimum, so 0 or a negative value
+    // capped output at nothing.
+    "limit": "{{max(1, ifempty(parameters.limit, 100))}}"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "url": "/data/v1/contacts/enrich",
+  "method": "POST",
+  "headers": {
+    "content-type": "application/vnd.api+json"
+  },
+  "temp": {
+    "{{...}}": "{{parameters}}",
+    "contactAccuracyScoreMin": "{{if(parameters.contactAccuracyScoreMin, toString(parameters.contactAccuracyScoreMin), undefined)}}"
+  },
+  "body": {
+    "data": {
+      "type": "ContactEnrich",
+      "attributes": {
+        "matchPersonInput": "{{formatDates(add(emptyarray, omit(temp, 'outputFields', 'requiredFields')))}}",
+        "requiredFields": "{{parameters.requiredFields}}",
+        "outputFields": "{{parameters.outputFields}}"
+      }
+    }
+  },
+  "response": {
+    "iterate": "{{body.data}}",
+    "output": {
+      "ziContactId": "{{if(item.type = 'Contact', item.id, null)}}",
+      "matched": "{{item.type = 'Contact'}}",
+      "matchStatus": "{{item.meta.matchStatus}}",
+      "partialMatch": "{{item.meta.matchStatus = 'COMPANY_ONLY_MATCH' || item.meta.matchStatus = 'CONTACT_ONLY_MATCH'}}",
+      "filteredByRequest": "{{item.meta.matchStatus = 'NON_MATCH_BY_LAST_UPDATED_DATE' || item.meta.matchStatus = 'NON_MATCH_BY_VALID_DATE' || item.meta.matchStatus = 'NON_MATCH_BY_REQUIRED_FIELDS' || item.meta.matchStatus = 'NON_MATCH_BY_CONTACT_ACCURACY_MIN'}}",
+      "optedOut": "{{item.meta.matchStatus = 'OPT_OUT'}}",
+      "limitExceeded": "{{item.meta.matchStatus = 'LIMIT_EXCEEDED'}}",
+      "input": "{{item.meta.input}}",
+      "warnings": "{{item.meta.warnings}}",
+      "contact": "{{item.attributes}}"
+    }
+  }
+}

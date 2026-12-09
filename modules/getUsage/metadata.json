@@ -1,0 +1,9 @@
+{
+	"attachedAccounts": [
+		"oauth-2"
+	],
+	"crud": "read",
+	"description": "Retrieves current usage status.",
+	"label": "Get Usage",
+	"typeId": 4
+}

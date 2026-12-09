@@ -1,0 +1,9 @@
+{
+	"attachedAccounts": [
+		"oauth-2"
+	],
+	"crud": "read",
+	"description": "Find companies similar to a reference company, ranked by similarity. Returns company IDs for use with Enrich Company.",
+	"label": "Get Company Lookalikes",
+	"typeId": 9
+}

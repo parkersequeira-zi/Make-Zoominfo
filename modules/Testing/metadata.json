@@ -1,0 +1,9 @@
+{
+	"attachedAccounts": [
+		"oauth-2"
+	],
+	"crud": "read",
+	"description": "Find people similar to a reference contact, ranked by similarity, optionally within a single company.",
+	"label": "Get Contact Lookalikes",
+	"typeId": 9
+}

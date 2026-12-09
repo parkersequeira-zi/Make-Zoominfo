@@ -1,0 +1,9 @@
+{
+	"attachedAccounts": [
+		"oauth-2"
+	],
+	"crud": "read",
+	"description": "Returns a list of contacts that meet the specified search criteria.",
+	"label": "Search Contact",
+	"typeId": 9
+}

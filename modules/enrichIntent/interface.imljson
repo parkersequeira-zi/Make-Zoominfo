@@ -1,0 +1,119 @@
+[
+    {
+        "name": "id",
+        "type": "text",
+        "label": "ID"
+    },
+    {
+        "name": "category",
+        "type": "text",
+        "label": "Category"
+    },
+    {
+        "name": "topic",
+        "type": "text",
+        "label": "Topic"
+    },
+    {
+        "name": "signalScore",
+        "type": "number",
+        "label": "Signal Score"
+    },
+    {
+        "name": "audienceStrength",
+        "type": "text",
+        "label": "Audience Strength"
+    },
+    {
+        "name": "newSignal",
+        "type": "boolean",
+        "label": "New Signal"
+    },
+    {
+        "name": "signalDate",
+        "type": "date",
+        "label": "Signal Date"
+    },
+    {
+        "name": "trend",
+        "type": "number",
+        "label": "Trend"
+    },
+    {
+        "name": "recommendedContacts",
+        "type": "array",
+        "spec": {
+            "type": "collection",
+            "spec": [
+                {
+                    "name": "id",
+                    "type": "number",
+                    "label": "ID"
+                },
+                {
+                    "name": "firstName",
+                    "type": "text",
+                    "label": "First Name"
+                },
+                {
+                    "name": "lastName",
+                    "type": "text",
+                    "label": "Last Name"
+                },
+                {
+                    "name": "jobTitle",
+                    "type": "text",
+                    "label": "Job Title"
+                },
+                {
+                    "name": "jobFunction",
+                    "type": "array",
+                    "spec": {
+                        "type": "collection",
+                        "spec": [
+                            {
+                                "name": "name",
+                                "type": "text",
+                                "label": "Name"
+                            },
+                            {
+                                "name": "department",
+                                "type": "text",
+                                "label": "Department"
+                            }
+                        ]
+                    },
+                    "label": "Job Function"
+                }
+            ]
+        },
+        "label": "Recommended Contacts"
+    },
+    {
+        "name": "company",
+        "type": "collection",
+        "spec": [
+            {
+                "name": "id",
+                "type": "number",
+                "label": "ID"
+            },
+            {
+                "name": "name",
+                "type": "text",
+                "label": "Name"
+            },
+            {
+                "name": "website",
+                "type": "text",
+                "label": "Website"
+            },
+            {
+                "name": "hasOtherTopicConsumption",
+                "type": "boolean",
+                "label": "Has Other Topic Consumption"
+            }
+        ],
+        "label": "Company"
+    }
+]

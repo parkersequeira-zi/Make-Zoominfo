@@ -1,0 +1,7 @@
+{
+    "url": "/lookup/state",
+    "method": "GET",
+    "response": {
+        "output": "{{splitStatesOnGroups(body)}}"
+    }
+}

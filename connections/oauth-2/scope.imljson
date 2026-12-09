@@ -1,0 +1,16 @@
+[
+  "api:data:company",
+  "api:account-summary:read",
+
+  // Add alongside the module that needs them:
+  "api:data:contact",          // enrichContact / searchContacts
+  "api:data:intent",           // intent signals
+  "api:data:news",             // company news
+  "api:data:scoops",           // scoops
+  "api:insights:read",
+  "api:recommendations:read",
+  "api:gtm-config:read",
+  "api:gtm-config:manage",     // write scope — only if a module actually mutates config
+  "api:audience:read",
+  "api:audience:manage"        // write scope — only if a module actually mutates audiences
+]

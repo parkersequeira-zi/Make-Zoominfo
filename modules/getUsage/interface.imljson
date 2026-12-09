@@ -1,0 +1,21 @@
+[
+  { "name": "id",           "type": "text", "label": "ID" },
+  { "name": "resourceType", "type": "text", "label": "Resource Type", "help": "Always `UserUsage`." },
+  {
+    "name": "usage",
+    "type": "array",
+    "label": "Usage & Limits",
+    "help": "One entry per limit type. Add an Iterator after this module to process them as separate bundles.",
+    "spec": {
+      "type": "collection",
+      "label": "Limit",
+      "spec": [
+        { "name": "limitType",      "type": "text",   "label": "Limit Type" },
+        { "name": "description",    "type": "text",   "label": "Description" },
+        { "name": "totalLimit",     "type": "number", "label": "Total Limit" },
+        { "name": "currentUsage",   "type": "number", "label": "Current Usage" },
+        { "name": "usageRemaining", "type": "number", "label": "Usage Remaining" }
+      ]
+    }
+  }
+]

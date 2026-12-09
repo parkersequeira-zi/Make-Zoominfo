@@ -1,0 +1,16 @@
+[
+    {
+        "name": "username",
+        "type": "email",
+        "label": "Username",
+        "required": true,
+        "help": "Your ZoomInfo username."
+    },
+    {
+        "name": "password",
+        "label": "Password",
+        "type": "password",
+        "required": true,
+        "help": "Your ZoomInfo password."
+    }
+]

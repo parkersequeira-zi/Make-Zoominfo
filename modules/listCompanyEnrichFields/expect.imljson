@@ -1,0 +1,31 @@
+[
+  {
+    "name": "entity",
+    "type": "select",
+    "label": "Entity",
+    "required": true,
+    "options": [
+      { "label": "Company",             "value": "company" },
+      { "label": "Contact",             "value": "contact" },
+      { "label": "Scoop",               "value": "scoop" },
+      { "label": "News",                "value": "news" },
+      { "label": "Intent",              "value": "intent" },
+      { "label": "Technology",          "value": "technology" },
+      { "label": "Hashtag",             "value": "hashtag" },
+      { "label": "Org Chart",           "value": "orgChart" },
+      { "label": "Corporate Hierarchy", "value": "corporate-hierarchy" }
+    ],
+    "help": "Note the inconsistent casing in ZoomInfo's own enum: orgChart is camelCase while corporate-hierarchy is kebab-case. Both are exactly as the spec defines them — do not normalise either."
+  },
+  {
+    "name": "fieldType",
+    "type": "select",
+    "label": "Field Type",
+    "required": true,
+    "default": "output",
+    "options": [
+      { "label": "Output fields — what you can request back", "value": "output" },
+      { "label": "Input fields — what the endpoint accepts",  "value": "input" }
+    ]
+  }
+]

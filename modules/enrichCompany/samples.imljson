@@ -1,0 +1,24 @@
+{
+  "ziCompanyId": "344589814",
+  "matched": true,
+  "matchStatus": "FULL_MATCH",
+  "input": {
+    "companyWebsite": "www.zoominfo.com"
+  },
+  "warnings": [],
+  "company": {
+    "id": 344589814,
+    "name": "ZoomInfo",
+    "website": "www.zoominfo.com",
+    "ticker": "GTM",
+    "revenue": 1230000,
+    "employeeRange": "1,000 - 4,999",
+    "parentId": 344589814,
+    "parentName": "ZoomInfo",
+    "foundedYear": 2000,
+    "locationCount": 12,
+    "socialMediaUrls": [
+      { "type": "linkedin", "url": "https://www.linkedin.com/company/zoominfo", "followerCount": 500000 }
+    ]
+  }
+}

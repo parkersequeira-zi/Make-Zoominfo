@@ -1,0 +1,17 @@
+[
+	{
+		"name": "fieldName",
+		"type": "text",
+		"label": "Field Name"
+	},
+	{
+		"name": "description",
+		"type": "text",
+		"label": "Description"
+	},
+	{
+		"name": "accessGranted",
+		"type": "boolean",
+		"label": "Access Granted"
+	}
+]

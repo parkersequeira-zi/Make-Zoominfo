@@ -1,0 +1,29 @@
+[
+    {
+        "name": "subscriptions",
+        "label": "Subscription Events",
+        "type": "select",
+        "multiple": true,
+        "required": true,
+        "options": [
+            {
+                "label": "Update Contact",
+                "value": "Update_Contact"
+            },
+            {
+                "label": "Update Company",
+                "value": "Update_Company"
+            }
+        ],
+        "nested": [
+            {
+                "name": "fullPayload",
+                "label": "Full Payload",
+                "type": "boolean",
+                "required": true,
+                "default": true,
+                "help": "Select `Yes` for response with full list of fields and `No` to return only updated fields."
+            }
+        ]
+    }
+]

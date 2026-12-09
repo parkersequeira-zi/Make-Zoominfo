@@ -1,0 +1,16 @@
+{
+    "url": "/enrich/company",
+    "method": "POST",
+    "body": {
+        "matchCompanyInput": [
+            {
+                "companyId": "{{parameters.companyId}}"
+            }
+        ],
+        "outputFields": "{{parameters.outputFields}}"
+    },
+    "response": {
+        "iterate": "{{body.data.result}}",
+        "output": "{{formatOutput(item.data[1])}}"
+    }
+}

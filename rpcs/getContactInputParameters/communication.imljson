@@ -1,0 +1,23 @@
+{
+  "url": "/data/v1/lookup/enrich",
+  "method": "GET",
+  "qs": {
+    "filter[entity]": "contact",
+    "filter[fieldType]": "input"
+  },
+  "response": {
+    "iterate": "{{body.data}}",
+    "output": {
+      // `name` MUST stay the raw API fieldName — it becomes the key in matchPersonInput.
+      "name": "{{item.attributes.fieldName}}",
+
+      // Label is the raw fieldName too. Make has no reliable title-casing IML function, and a
+      // wrong guess here is cosmetic noise on every field. camelCase labels are ugly but honest.
+      "label": "{{item.attributes.fieldName}}",
+
+      "type": "{{if(item.attributes.fieldType = 'Long', 'number', if(item.attributes.fieldType = 'Integer', 'number', if(item.attributes.fieldType = 'Boolean', 'boolean', if(item.attributes.fieldType = 'Date', 'date', 'text'))))}}",
+
+      "help": "{{item.attributes.description}}{{if(item.attributes.accessGranted, '', ' ⚠️ Your ZoomInfo account does not currently have access to this field.')}}"
+    }
+  }
+}

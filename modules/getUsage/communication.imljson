@@ -1,0 +1,12 @@
+{
+  "url": "/data/v1/users/usage",
+  "method": "GET",
+
+  "response": {
+    "output": {
+      "id": "{{body.data[1].id}}",
+      "resourceType": "{{body.data[1].type}}",
+      "usage": "{{body.data[1].attributes.usage}}"
+    }
+  }
+}

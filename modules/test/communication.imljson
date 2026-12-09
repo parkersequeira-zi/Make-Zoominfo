@@ -1,0 +1,29 @@
+{
+  "url": "/copilot/v1/companies/lookalikes",
+  "method": "GET",
+
+  "qs": {
+    "filter[companyId]": "{{parameters.companyId}}",
+    "filter[companyName]": "{{parameters.companyName}}",
+    "filter[sameRevenueRange]": "{{if(parameters.sameRevenueRange, true, undefined)}}",
+    "filter[sameCountry]": "{{if(parameters.sameCountry, true, undefined)}}",
+    "filter[sameIndustry]": "{{if(parameters.sameIndustry, true, undefined)}}",
+    "filter[sameEmployeeRange]": "{{if(parameters.sameEmployeeRange, true, undefined)}}",
+    "page[size]": "{{max(1, min(100, ifempty(parameters.limit, 25)))}}"
+  },
+
+  "response": {
+    "iterate": "{{body.data}}",
+    "output": {
+      "companyId": "{{item.id}}",
+      "companyName": "{{item.attributes.companyName}}",
+      "rank": "{{item.attributes.rank}}",
+      "score": "{{item.attributes.score}}",
+      "industry": "{{item.attributes.industry}}",
+      "revenueRange": "{{item.attributes.revenueRange}}",
+      "employeeRange": "{{item.attributes.employeeRange}}",
+      "country": "{{item.attributes.country}}"
+    },
+    "limit": "{{parameters.limit}}"
+  }
+}

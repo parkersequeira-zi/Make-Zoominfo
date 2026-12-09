@@ -1,0 +1,52 @@
+[
+    {
+        "name": "tag",
+        "type": "text",
+        "label": "Tag"
+    },
+    {
+        "name": "external_id",
+        "type": "text",
+        "label": "External ID"
+    },
+    {
+        "name": "searchString",
+        "type": "text",
+        "label": "Search String"
+    },
+    {
+        "name": "description",
+        "type": "text",
+        "label": "Description"
+    },
+    {
+        "name": "group",
+        "type": "text",
+        "label": "Group"
+    },
+    {
+        "name": "score",
+        "type": "text",
+        "label": "Score"
+    },
+    {
+        "name": "priority",
+        "type": "text",
+        "label": "Priority"
+    },
+    {
+        "name": "parentCategory",
+        "type": "text",
+        "label": "Parent Category"
+    },
+    {
+        "name": "categorizedFlag",
+        "type": "boolean",
+        "label": "Categorized Flag"
+    },
+    {
+        "name": "label",
+        "type": "text",
+        "label": "Label"
+    }
+]

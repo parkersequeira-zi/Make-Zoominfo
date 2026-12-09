@@ -1,0 +1,9 @@
+{
+	"attachedAccounts": [
+		"oauth-2"
+	],
+	"crud": "read",
+	"description": "Requires a paid ZoomInfo subscription. Enriches company hashtag information by its Company ID.",
+	"label": "Enrich Hashtags",
+	"typeId": 9
+}

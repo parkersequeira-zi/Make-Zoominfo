@@ -1,0 +1,5 @@
+{
+	"$id": "df15c502-25d8-43a4-9ddb-261ecf686c0b",
+	"label": "ZoomInfoAuth (PKCE)",
+	"type": "oauth"
+}

@@ -1,0 +1,15 @@
+{
+  "url": "/data/v1/lookup/enrich",
+  "method": "GET",
+  "qs": {
+    "filter[entity]": "corporate-hierarchy",
+    "filter[fieldType]": "output"
+  },
+  "response": {
+    "iterate": "{{remove(map(body.data, 'attributes.fieldName'), 'id')}}",
+    "output": {
+      "label": "{{item}}",
+      "value": "{{item}}"
+    }
+  }
+}

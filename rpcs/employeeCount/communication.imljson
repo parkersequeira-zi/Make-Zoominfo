@@ -1,0 +1,11 @@
+{
+    "url": "/lookup/employeecount",
+    "method": "GET",
+    "response": {
+        "iterate": "{{body}}",
+        "output": {
+            "label": "{{item.Name}}",
+            "value": "{{item.Id}}"
+        }
+    }
+}

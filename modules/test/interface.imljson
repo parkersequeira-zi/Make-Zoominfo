@@ -1,0 +1,10 @@
+[
+  { "name": "companyId",     "type": "text",   "label": "Company ID", "help": "JSON:API resource id — a string. Feed into Enrich Company." },
+  { "name": "companyName",   "type": "text",   "label": "Company Name" },
+  { "name": "rank",          "type": "number", "label": "Rank", "help": "1 is the most similar company." },
+  { "name": "score",         "type": "number", "label": "Similarity Score", "help": "0 to 1. Higher is more similar to the reference company." },
+  { "name": "industry",      "type": "text",   "label": "Industry" },
+  { "name": "revenueRange",  "type": "text",   "label": "Revenue Range" },
+  { "name": "employeeRange", "type": "text",   "label": "Employee Range" },
+  { "name": "country",       "type": "text",   "label": "Country" }
+]

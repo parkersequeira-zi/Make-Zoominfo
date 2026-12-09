@@ -1,0 +1,13 @@
+[
+  { "name": "id",              "type": "text",    "label": "Company ID" },
+  { "name": "name",            "type": "text",    "label": "Name" },
+  { "name": "website",         "type": "text",    "label": "Website" },
+  { "name": "city",            "type": "text",    "label": "City" },
+  { "name": "state",           "type": "text",    "label": "State" },
+  { "name": "country",         "type": "text",    "label": "Country" },
+  { "name": "revenue",         "type": "text",    "label": "Revenue (thousands USD)" },
+  { "name": "employeeCount",   "type": "text",    "label": "Employee Count" },
+  { "name": "logo",            "type": "text",    "label": "Logo" },
+  { "name": "underManagement", "type": "boolean", "label": "Under Management" },
+  { "name": "purchaseDate",    "type": "date",    "label": "Purchase Date" }
+]

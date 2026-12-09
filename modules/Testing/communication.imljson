@@ -1,0 +1,23 @@
+{
+  "url": "/copilot/v1/contacts/lookalikes",
+  "method": "GET",
+
+  "qs": {
+    "filter[referencePersonId]": "{{parameters.referencePersonId}}",
+    "filter[targetCompanyId]": "{{parameters.targetCompanyId}}",
+    "page[size]": "{{max(1, min(100, ifempty(parameters.limit, 25)))}}"
+  },
+
+  "response": {
+    "iterate": "{{body.data}}",
+    "output": {
+      "contactId": "{{item.id}}",
+      "rank": "{{item.attributes.rank}}",
+      "score": "{{item.attributes.score}}",
+      "lookalikePersonBrief": "{{item.attributes.lookalikePersonBrief}}",
+      "referencePersonId": "{{item.meta.referencePersonId}}",
+      "referencePersonBrief": "{{item.meta.referencePersonBrief}}"
+    },
+    "limit": "{{parameters.limit}}"
+  }
+}

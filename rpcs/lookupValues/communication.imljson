@@ -1,0 +1,17 @@
+{
+  "url": "/data/v1/lookup/{{parameters.fieldName}}",
+  "method": "GET",
+  "qs": {
+    "filter[category]": "{{parameters.category}}",
+    "filter[parentCategory]": "{{parameters.parentCategory}}",
+    "filter[subCategory]": "{{parameters.subCategory}}",
+    "filter[vendor]": "{{parameters.vendor}}"
+  },
+  "response": {
+    "iterate": "{{body.data}}",
+    "output": {
+      "label": "{{item.attributes.name}}",
+      "value": "{{item.id}}"
+    }
+  }
+}

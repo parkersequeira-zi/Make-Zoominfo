@@ -1,0 +1,22 @@
+[
+	{
+		"name": "outputFields",
+		"type": "select",
+		"options": "rpc://getContactOutputFields",
+		"label": "Output Fields",
+		"required": true,
+		"multiple": true,
+		"default": ["id", "firstName", "lastName", "jobTitle", "email", "phone", "companyId", "companyName"],
+		"help": "Required by the API — an enrich with no output fields is rejected. Company-related fields use camel-cased company names (companyName, companyRevenue, companyId). Narrowing the list reduces payload size; it does NOT reduce the credit cost of the enrich."
+	},
+	"rpc://getContactInputParameters",
+	{
+		"name": "requiredFields",
+		"type": "select",
+		"options": "rpc://getContactOutputFields",
+		"label": "Required Fields",
+		"advanced": true,
+		"multiple": true,
+		"help": "Fields that must be populated for a record to count as a match. A contact missing any of these is returned as a NoMatch with matchStatus NON_MATCH_BY_REQUIRED_FIELDS rather than as a partial record. Leave empty unless you specifically need to exclude sparse records."
+	}
+]

@@ -1,0 +1,24 @@
+[
+	{
+		"name": "username",
+		"type": "email",
+		"label": "Username",
+		"required": true,
+        "help": "Your ZoomInfo username."
+	},
+	{
+		"name": "client_id",
+		"type": "text",
+		"label": "Client ID",
+		"required": true,
+		"help": "Sign in to ZoomInfo with admin access. Head to the **Admin Portal** > **API & Webhooks** and click **Generate New Token** button. A Client ID and Private Key will be given to you."
+	},
+	{
+		"name": "privateKey",
+		"type": "pkey",
+		"label": "Private Key",
+		"multiline": true,
+		"required": true,
+		"help": "Sign in to ZoomInfo with admin access. Head to the **Admin Portal** > **API & Webhooks** and click **Generate New Token** button. A Client ID and Private Key will be given to you."
+	}
+]

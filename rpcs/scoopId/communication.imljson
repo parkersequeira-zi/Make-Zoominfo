@@ -1,0 +1,33 @@
+{
+  "url": "/data/v1/scoops/search",
+  "method": "POST",
+
+  "headers": {
+    "content-type": "application/vnd.api+json"
+  },
+
+  "qs": {
+    "page[number]": 1,
+    "page[size]": 100,
+    "sort": "-originalPublishedDate"
+  },
+
+  "body": {
+    "data": {
+      "type": "ScoopSearch",
+      "attributes": {
+        "description": "{{parameters.description}}"
+      }
+    }
+  },
+
+  "response": {
+    "iterate": "{{body.data}}",
+    "output": {
+      // Scoop descriptions are long-form prose, so lead with the company and date to keep the
+      // dropdown scannable. `company` is an object on this response — read its `name`.
+      "label": "{{if(item.attributes.company.name, item.attributes.company.name + ' · ', '')}}{{if(item.attributes.originalPublishedDate, formatDate(item.attributes.originalPublishedDate, 'YYYY-MM-DD') + ' · ', '')}}{{item.attributes.description}}",
+      "value": "{{item.id}}"
+    }
+  }
+}

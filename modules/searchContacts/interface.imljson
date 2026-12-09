@@ -1,0 +1,119 @@
+[
+    {
+        "name": "id",
+        "type": "number",
+        "label": "Contact ID"
+    },
+    {
+        "name": "firstName",
+        "type": "text",
+        "label": "First Name"
+    },
+    {
+        "name": "middleName",
+        "type": "text",
+        "label": "Middle Name"
+    },
+    {
+        "name": "lastName",
+        "type": "text",
+        "label": "Last Name"
+    },
+    {
+        "name": "validDate",
+        "type": "date",
+        "label": "Valid Date"
+    },
+    {
+        "name": "lastUpdatedDate",
+        "type": "date",
+        "label": "Last Updated Date"
+    },
+    {
+        "name": "jobTitle",
+        "type": "text",
+        "label": "Job Title"
+    },
+    {
+        "name": "contactAccuracyScore",
+        "type": "number",
+        "label": "Contact Accuracy Score"
+    },
+    {
+        "name": "hasEmail",
+        "type": "boolean",
+        "label": "Has Email"
+    },
+    {
+        "name": "hasSupplementalEmail",
+        "type": "boolean",
+        "label": "Has Supplemental Email"
+    },
+    {
+        "name": "hasDirectPhone",
+        "type": "boolean",
+        "label": "Has Direct Phone"
+    },
+    {
+        "name": "hasMobilePhone",
+        "type": "boolean",
+        "label": "Has Mobile Phone"
+    },
+    {
+        "name": "hasCompanyIndustry",
+        "type": "boolean",
+        "label": "Has Company Industry"
+    },
+    {
+        "name": "hasCompanyPhone",
+        "type": "boolean",
+        "label": "Has Company Phone"
+    },
+    {
+        "name": "hasCompanyStreet",
+        "type": "boolean",
+        "label": "Has Company Street"
+    },
+    {
+        "name": "hasCompanyState",
+        "type": "boolean",
+        "label": "Has Company State"
+    },
+    {
+        "name": "hasCompanyZipCode",
+        "type": "boolean",
+        "label": "Has Company ZIP Code"
+    },
+    {
+        "name": "hasCompanyCountry",
+        "type": "boolean",
+        "label": "Has Company Country"
+    },
+    {
+        "name": "hasCompanyRevenue",
+        "type": "boolean",
+        "label": "Has Company Revenue"
+    },
+    {
+        "name": "hasCompanyEmployeeCount",
+        "type": "boolean",
+        "label": "Has Company Employee Count"
+    },
+    {
+        "name": "company",
+        "type": "collection",
+        "spec": [
+            {
+                "name": "id",
+                "type": "number",
+                "label": "ID"
+            },
+            {
+                "name": "name",
+                "type": "text",
+                "label": "Name"
+            }
+        ],
+        "label": "Company"
+    }
+]

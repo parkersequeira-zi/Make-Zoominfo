@@ -1,0 +1,29 @@
+[
+  {
+    "name": "companyId",
+    "type": "number",
+    "label": "Company ID",
+    "help": "Preferred — highest match rate and no ambiguity. This is ZoomInfo's numeric company id. Get one for free with the Search Companies module; search consumes no credits and returns the stable id that enrich keys on."
+  },
+  { "name": "companyName",    "type": "text", "label": "Company Name",    "help": "Match rate improves a lot when paired with Website, or with City/State/Country." },
+  { "name": "companyWebsite", "type": "text", "label": "Company Website", "help": "Domain or full URL. The single most useful field after Company ID." },
+  { "name": "companyTicker",  "type": "text", "label": "Ticker" },
+  { "name": "companyPhone",   "type": "text", "label": "Phone" },
+  { "name": "companyFax",     "type": "text", "label": "Fax" },
+  { "name": "companyStreet",  "type": "text", "label": "Street" },
+  { "name": "companyCity",    "type": "text", "label": "City" },
+  { "name": "companyState",   "type": "text", "label": "State" },
+  { "name": "companyZipCode", "type": "text", "label": "Zip Code" },
+  { "name": "companyCountry", "type": "text", "label": "Country" },
+  { "name": "ipAddress",      "type": "text", "label": "IP Address", "help": "Reverse-IP match. Only useful for visitor-identification flows." },
+
+  {
+    "name": "outputFields",
+    "type": "select",
+    "label": "Output Fields",
+    "multiple": true,
+    "required": true,
+    "options": "rpc://getCompanyOutputFields",
+    "help": "Required by the API — an enrich with no output fields is rejected. Narrowing the list reduces payload size and makes the output easier to map; it does NOT reduce the credit cost of the enrich."
+  }
+]

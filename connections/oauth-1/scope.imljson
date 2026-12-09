@@ -1,0 +1,14 @@
+[
+  "api:data:company",
+  "api:data:contact",
+  "api:data:intent",
+  "api:data:news",
+  "api:data:scoops",
+  "api:account-summary:read",
+  "api:insights:read",
+  "api:recommendations:read",
+  "api:gtm-config:read",
+  "api:gtm-config:manage",
+  "api:audience:read",
+  "api:audience:manage"
+]
