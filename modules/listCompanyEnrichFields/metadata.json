@@ -3,7 +3,7 @@
 		"oauth-2"
 	],
 	"crud": "read",
-	"description": "Retrieves a list of fields you can specify as output for the company enrich endpoint.",
-	"label": "List Company's Enrich Fields",
+	"description": "List the input or output fields available for an entity's enrich endpoint, and whether your account can access them.",
+	"label": "List Enrich Fields",
 	"typeId": 9
 }

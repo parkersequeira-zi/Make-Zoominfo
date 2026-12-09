@@ -1,0 +1,13 @@
+// Modules → Find Similar Companies → Samples
+// Invented placeholder data shaped from the spec — NOT a captured response. Replace with a real
+// (scrubbed) one once the connection has api:recommendations:read.
+{
+  "companyId": "123456789",
+  "companyName": "Example Industries Inc.",
+  "rank": 1,
+  "score": 0.92,
+  "industry": "Software",
+  "revenueRange": "$50 Mil. - $100 Mil.",
+  "employeeRange": "200 - 499",
+  "country": "United States"
+}

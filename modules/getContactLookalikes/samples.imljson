@@ -1,0 +1,11 @@
+// Modules → Get Contact Lookalikes → Samples
+// ⚠️ Contact data is PII. Invented placeholder data shaped from the spec — NOT a captured response.
+// If you replace it with a real one, scrub the briefs thoroughly.
+{
+  "contactId": "1234567890",
+  "rank": 1,
+  "score": 0.88,
+  "lookalikePersonBrief": "VP of Revenue Operations at a mid-market software company.",
+  "referencePersonId": 4191419698,
+  "referencePersonBrief": "VP of Revenue Operations at Example Corp."
+}

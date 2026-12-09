@@ -1,4 +1,0 @@
-{
-	"url": "https://api.zoominfo.com/webhooks/{{webhook.externalHookId}}",
-	"method": "DELETE"
-}

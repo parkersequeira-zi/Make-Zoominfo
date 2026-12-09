@@ -1,9 +1,0 @@
-{
-	"attachedAccounts": [
-		"oauth-2"
-	],
-	"crud": "read",
-	"description": "Returns information about a company scoop by its company identifier.",
-	"label": "Get a Scoop",
-	"typeId": 9
-}

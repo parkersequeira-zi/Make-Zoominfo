@@ -3,7 +3,7 @@
 		"oauth-2"
 	],
 	"crud": "read",
-	"description": "Enriches company information by its unique identifier.",
+	"description": "Enrich a company by ZoomInfo Company ID, name, website, ticker, phone, address or IP. Uses one credit per matched record, unless it is already under management.",
 	"label": "Enrich Company",
 	"typeId": 9
 }

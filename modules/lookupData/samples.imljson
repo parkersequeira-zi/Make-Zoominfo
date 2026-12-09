@@ -1,0 +1,6 @@
+{
+  "id": "usa.alaska",
+  "resourceType": "State",
+  "name": "Alaska",
+  "attributes": { "name": "Alaska" }
+}

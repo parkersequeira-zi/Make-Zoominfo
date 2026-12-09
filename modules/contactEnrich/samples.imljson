@@ -1,1 +1,178 @@
-{}
+// Modules → contactEnrich → Samples
+// INVENTED placeholder data generated from interface.imljson by scripts/gen-samples.mjs — not a real ZoomInfo
+// response. Shown in the mapping panel before the module has run. Replace with a scrubbed real one.
+{
+  "ziContactId": "123456789",
+  "matched": true,
+  "matchStatus": "FULL_MATCH",
+  "partialMatch": false,
+  "filteredByRequest": false,
+  "optedOut": false,
+  "limitExceeded": false,
+  "input": {
+    "personId": 123456789,
+    "fullName": "Alex Example",
+    "firstName": "Alex",
+    "lastName": "Example",
+    "emailAddress": "Example emailAddress",
+    "phone": "+1 555 010 0100",
+    "jobTitle": "VP of Revenue Operations",
+    "hashedEmail": "alex.example@example.com",
+    "externalURL": "https://example.com",
+    "lastUpdatedDateAfter": "2026-01-15T00:00:00Z",
+    "validDateAfter": "2026-01-15T00:00:00Z",
+    "contactAccuracyScoreMin": "Example contactAccuracyScoreMin",
+    "companyId": 123456789,
+    "companyName": "Example Corp"
+  },
+  "warnings": [
+    {
+      "code": "Example code",
+      "message": "Example message",
+      "fields": [
+        "Example"
+      ]
+    }
+  ],
+  "contact": {
+    "firstName": "Alex",
+    "middleName": "Q",
+    "lastName": "Example",
+    "email": "alex.example@example.com",
+    "hasCanadianEmail": true,
+    "supplementalEmail": "alex.example@example.com",
+    "phone": "+1 555 010 0100",
+    "directPhoneDoNotCall": false,
+    "street": "100 Example Street",
+    "city": "Austin",
+    "region": "Example region",
+    "metroArea": "Example metroArea",
+    "zipCode": "78701",
+    "state": "Texas",
+    "country": "United States",
+    "continent": "Example continent",
+    "personHasMoved": "Example personHasMoved",
+    "withinEu": true,
+    "withinCalifornia": true,
+    "withinCanada": true,
+    "validDate": "2026-01-15T00:00:00Z",
+    "lastUpdatedDate": "2026-01-15T00:00:00Z",
+    "noticeProvidedDate": "2026-01-15T00:00:00Z",
+    "salutation": "Example salutation",
+    "suffix": "Example suffix",
+    "jobTitle": "VP of Revenue Operations",
+    "jobFunction": {
+      "name": "Example Corp",
+      "department": "Example department"
+    },
+    "education": [
+      {
+        "school": "Example school",
+        "educationDegree": null
+      }
+    ],
+    "hashedEmails": [
+      "Example"
+    ],
+    "picture": "Example picture",
+    "techSkills": [
+      {
+        "id": "123456789",
+        "name": "Example Corp"
+      }
+    ],
+    "mobilePhone": "+1 555 010 0100",
+    "mobilePhoneDoNotCall": false,
+    "directPhoneAlt": [
+      {
+        "value": "Example value",
+        "source": "Example source"
+      }
+    ],
+    "mobilePhoneAlt": [
+      {
+        "value": "Example value",
+        "source": "Example source"
+      }
+    ],
+    "emailAlt": [
+      {
+        "value": "Example value",
+        "source": "Example source"
+      }
+    ],
+    "externalUrls": [
+      {
+        "type": "Example type",
+        "url": "https://example.com"
+      }
+    ],
+    "contactAccuracyScore": "Example contactAccuracyScore",
+    "isDefunct": true,
+    "employmentHistory": [
+      {
+        "jobTitle": "VP of Revenue Operations",
+        "managementLevel": [
+          "Example"
+        ],
+        "fromDate": "2026-01-15T00:00:00Z",
+        "toDate": "2026-01-15T00:00:00Z",
+        "company": null
+      }
+    ],
+    "managementLevel": [
+      "Example"
+    ],
+    "locationCompanyId": 123456789,
+    "positionStartDate": "2026-01-15T00:00:00Z",
+    "yearsOfExperience": "Example yearsOfExperience",
+    "engagements": [
+      {
+        "engagementDate": "2026-01-15T00:00:00Z",
+        "engagementType": "Example engagementType"
+      }
+    ],
+    "company": {
+      "socialMediaUrls": [],
+      "primaryIndustry": [
+        "Example"
+      ],
+      "primaryIndustryCode": [],
+      "primarySubIndustryCode": [],
+      "industries": [
+        "Example"
+      ],
+      "industryCodes": [],
+      "website": "example.com",
+      "type": "Example type",
+      "ticker": "Example ticker",
+      "name": "Example Corp",
+      "description": "Example description.",
+      "phone": "+1 555 010 0100",
+      "fax": "Example fax",
+      "street": "100 Example Street",
+      "city": "Austin",
+      "state": "Texas",
+      "zipCode": "78701",
+      "country": "United States",
+      "continent": "Example continent",
+      "logo": "Example logo",
+      "alternateLogos": [
+        "Example"
+      ],
+      "employeeCount": 100,
+      "sicCodes": [],
+      "naicsCodes": [],
+      "employeeRange": "200 - 499",
+      "employeeGrowth": null,
+      "revenueRange": "$50 Mil. - $100 Mil.",
+      "id": 123456789,
+      "revenue": "Example revenue",
+      "revenueNumeric": 100,
+      "ranking": [
+        "Example"
+      ],
+      "division": "Example division"
+    }
+  }
+}

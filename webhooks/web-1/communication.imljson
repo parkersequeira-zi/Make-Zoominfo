@@ -1,3 +1,0 @@
-{
-	"output": "{{body.data}}"  // Returns webhook's response body as an output bundle.
-}

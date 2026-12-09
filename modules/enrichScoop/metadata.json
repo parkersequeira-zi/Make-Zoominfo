@@ -3,7 +3,7 @@
 		"oauth-2"
 	],
 	"crud": "read",
-	"description": "Enriches company scoop information by its company identifier.",
-	"label": "Enrich Scoop",
+	"description": "Retrieve the Scoops for a company. Uses one credit per enriched company, however many Scoops are returned.",
+	"label": "Enrich Scoops",
 	"typeId": 9
 }

@@ -23,6 +23,7 @@
     "label": "Output Fields",
     "multiple": true,
     "required": true,
+    "default": ["name", "website", "ticker", "revenue", "employeeRange"],
     "options": "rpc://getCompanyOutputFields",
     "help": "Required by the API — an enrich with no output fields is rejected. Narrowing the list reduces payload size and makes the output easier to map; it does NOT reduce the credit cost of the enrich."
   }
