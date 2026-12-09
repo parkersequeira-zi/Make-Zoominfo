@@ -22,11 +22,11 @@ That's all. You don't need a client ID, a client secret or an API key. The conne
 | **Enrich Hierarchy** | A company's parentage and family tree. | One per matched record* |
 | **Enrich Hashtags** | Hashtags (technologies, keywords, categories) for a company. | One per enriched company |
 | **Enrich Scoops** | The Scoops for a company. | One per enriched company |
-| **Get Company Lookalikes** | Companies similar to a reference company, ranked by similarity. | Not stated by ZoomInfo |
-| **Get Contact Lookalikes** | People similar to a reference contact, optionally within one company. | Not stated by ZoomInfo |
-| **Lookup Data** | Turn ZoomInfo's controlled values (countries, industries, technologies…) into the IDs search filters expect. | Not stated by ZoomInfo |
-| **List Enrich Fields** | The input or output fields an entity's enrich endpoint offers, and whether you can access them. | Not stated by ZoomInfo |
-| **Get API Usage** | Your current API usage and limits. | Not stated by ZoomInfo |
+| **Get Company Lookalikes** | Companies similar to a reference company, ranked by similarity. | No credit use seen in testing; ZoomInfo doesn't state it |
+| **Get Contact Lookalikes** | People similar to a reference contact, optionally within one company. | No credit use seen in testing; ZoomInfo doesn't state it |
+| **Lookup Data** | Turn ZoomInfo's controlled values (countries, industries, technologies…) into the IDs search filters expect. | No credit use seen in testing; ZoomInfo doesn't state it |
+| **List Enrich Fields** | The input or output fields an entity's enrich endpoint offers, and whether you can access them. | No credit use seen in testing; ZoomInfo doesn't state it |
+| **Get API Usage** | Your current API usage and limits. | No credit use seen in testing; ZoomInfo doesn't state it |
 | **Make an API Call** | Call any ZoomInfo GTM API endpoint this app doesn't wrap yet. | Depends on the endpoint |
 
 \* Unless the record is already under management in your ZoomInfo account. No credit is charged for a "no match" or an error. Credit figures come from ZoomInfo's API documentation; your plan's own terms apply. See [Credit Usage and Limits](https://docs.gtm.ai/docs/credit-usage-and-limits).
@@ -46,7 +46,7 @@ Where a module has an **ID Finder** button, it looks up a company, person or Sco
 
 - **Output fields are required for enrich.** Pick the fields you want returned. Narrowing them makes the output easier to map but does not reduce the credit cost.
 - **Search results are capped.** ZoomInfo returns at most 100 records per page and limits how many pages you can walk. Narrow your criteria for large lists.
-- **Rate limits.** If ZoomInfo throttles a request, the error shows which window was hit and how long to wait.
+- **Rate limits.** If ZoomInfo throttles a request, the error shows which window was hit and how long to wait. **Get API Usage** shows your account's current usage and limits.
 - **Lookalike modules** need the *recommendations* permission on your ZoomInfo account. If you get a "missing scope" error, your ZoomInfo administrator can enable it.
 
 ## Not included
